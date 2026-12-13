@@ -20,6 +20,7 @@ A screenless indoor chime for households where an audible doorbell can be missed
 | Interprocessor link | 3.3 V UART with shared ground. The H2 sends a framed track command, and the S3 uses the same playback routine for Zigbee and IP triggers. |
 | Bluetooth | ESPHome Bluetooth LE proxy via the S3 and Home Assistant's native API. Proxy traffic can use Ethernet while the H2 handles Zigbee on its own radio. |
 | Audio | DFRobot DFPlayer Mini on a separate UART, with removable FAT32 microSD up to 32 GB and an internal 8 Ω speaker for prerecorded announcements. |
+| Buzzer | Separate passive piezo sounder, driven by an ESP32-S3 PWM output through a driver matched to the part. Reserve a PCB footprint or connector and an acoustic opening in the enclosure. |
 | Visual alert | 5 V SK6812 RGBW ring with a 74AHCT125 data level shifter and a translucent diffuser. |
 | Power | Isolated IEEE 802.3af PoE from the RJ45 jack or 5 V USB-C. Route both through a source selector with reverse-current blocking. Size the rail for playback, LEDs and both controllers. |
 
@@ -42,6 +43,12 @@ Multiple languages can share one card. Set the language per chime in Home Assist
 
 MP3 is the baseline for numbered playback. Test actual WAV files separately if native WAV support is needed. Run the RGBW pattern independently of playback so a missing card or recording still produces a visible alert. Test spoken-word clarity and light visibility from the occupants' usual seats while the TV is on.
 
+## Buzzer and siren-style tones
+
+Use ESPHome's LEDC PWM and RTTTL components to play tones stored in firmware. The buzzer can sound without the DFPlayer or microSD card. Home Assistant can select a tone on its own or pair a short attention tone with a voice announcement and the RGBW light. Play tones before or between announcements so the speech stays clear. A standard doorbell press can still use the same single automation.
+
+Test several pitches with the occupants before choosing an attention tone. Check that the buzzer and light still work with the card removed, and include the buzzer in the USB-C and PoE peak-load tests.
+
 ## Wall mounting and enclosure
 
 Print the front shell and rear plate in opaque PETG and the diffuser in translucent PETG. The grille is part of the front shell. The rear plate has two recessed keyhole slots for standard wall screws and printed PCB standoffs. RJ45 and USB-C face downward so plugs clear the wall. The microSD slot is accessible from the side. The printed enclosure requires no custom-molded pieces. The speaker, LEDs, electronics, wall screws and any assembly fasteners are separate hardware.
@@ -55,5 +62,6 @@ Concept drawings and requirements. The KiCad schematic and PCB layout, dimension
 - [ESPHome Zigbee](https://esphome.io/components/zigbee/) and [Bluetooth proxy](https://esphome.io/components/bluetooth_proxy/)
 - [ESPHome multi-interface networking](https://esphome.io/components/network/#multi-interface-support)
 - [ESPHome DFPlayer](https://esphome.io/components/dfplayer/) and [RGBW strip driver](https://esphome.io/components/light/esp32_rmt_led_strip/)
+- [ESPHome RTTTL buzzer](https://esphome.io/components/rtttl/)
 - [UniFi Protect doorbell ring event in Home Assistant](https://www.home-assistant.io/integrations/unifiprotect/#doorbell-ring-event)
 - [UNVR Instant specifications](https://techspecs.ui.com/unifi/physical-security/unvr-instant?subcategory=physical-security-nvr)
