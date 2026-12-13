@@ -9,6 +9,7 @@ A screenless indoor chime for households where an audible doorbell can be missed
 - [Original enclosure concept](design/original-concept.png)
 - [Wall-mounted revision with bottom ports and rear keyhole slots](design/wall-mount.png)
 - [Three-part FDM-printable enclosure](design/printable-enclosure.png)
+- [Assembled wall chime and internal-speaker cutaway](design/wall-mounted-product.png)
 
 ## Electronics and connectivity
 
@@ -72,7 +73,7 @@ Print the front shell and rear plate in opaque PETG and the diffuser in transluc
 
 The [Rev B KiCad project](hardware/chime.kicad_pro) contains an editable [schematic](hardware/chime.kicad_sch) and a [PDF review copy](hardware/chime.pdf). Keep the project, schematic, `sym-lib-table`, and `Chime.kicad_sym` together. See [schematic review notes](hardware/README.md) for the interfaces that still need part selection and bench validation.
 
-The PCB layout, dimensioned enclosure and STL files, and ESPHome firmware are pending. Before fabrication, prototype both controllers, verify repeated rings and track selection while BLE is scanning, check Ethernet and Wi-Fi failover, test both power sources and backfeed prevention, and print samples for diffuser uniformity and screw fit.
+The [first KiCad PCB placement](hardware/chime.kicad_pcb) has a [top-side plot](hardware/pcb-placement.svg) showing the connector positions and speaker opening. It fixes the initial board outline and component placement. Routing, final footprints, dimensioned enclosure and STL files, and ESPHome firmware are pending. Before fabrication, prototype both controllers, verify repeated rings and track selection while BLE is scanning, check Ethernet and Wi-Fi failover, test both power sources and backfeed prevention, and print samples for diffuser uniformity and screw fit.
 
 ## References
 

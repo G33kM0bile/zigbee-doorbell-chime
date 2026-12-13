@@ -4,6 +4,16 @@ Open `chime.kicad_pro` in KiCad 9 or later. The schematic and local symbol libra
 
 The sheet shows the ESP32-S3 application controller, ESP32-H2 Zigbee controller, W5500-io SPI Ethernet module, DFPlayer Mini with removable microSD and an 8 Ω speaker, PWM piezo driver interface, RGBW output, SHT40, VEML7700, I²C header, and 5 V rail monitor. SHT40 and VEML7700 are shown as daughterboard interfaces. Their numbered pins are project interface assignments. PIR is omitted.
 
+## PCB placement draft
+
+Open `chime.kicad_pcb` from the same KiCad project. The [top-side placement plot](pcb-placement.svg) is a static view from KiCad. The board outline is a provisional 100 × 94 mm rounded rectangle on four copper layers. In this view the lower edge faces the floor when installed. LAN/PoE and USB-C sit on that edge. The DFPlayer sits on the right with its card slot oriented toward the enclosure opening. Check card insertion and removal with the selected module and case wall thickness.
+
+A central 44 mm board cutout reserves room for the rear of a nominal 40 mm speaker. The speaker fastens to the printed front shell behind the grille and connects to J3. The PCB has four M2 clearance holes. The RGBW ring uses its own J4 connector. The [product rendering](../design/wall-mounted-product.png) shows the intended assembly. Verify the actual speaker frame, magnet, fasteners, and clearance to the PCB before dimensioning the enclosure.
+
+The draft carries 57 named nets from the Rev B schematic. The selected physical footprints have assigned pads. Major unresolved parts use padless placement envelopes, including the RJ45 MagJack, PoE converter, W5500 module, DFPlayer, ESP32-H2 module, TPS2121, fuse, and sensor daughterboards. Check the I²C header wiring against the schematic when selecting a mating harness. Copper keepout areas mark the two antenna locations. The PoE isolation and routing constraints still depend on the selected MagJack and PD stage.
+
+KiCad reloaded the four-layer board and verified the 44 mm opening. Placement DRC found zero overlapping courtyards or copper shorts. It still reports 100 unrouted connections and 17 footprint-related items: 12 small ESP32-S3 exposed-pad drills below the current rule, four USB-C locator-hole clearance items, and one ESP32-S3 library-footprint mismatch. Resolve those items and route and verify the board before producing fabrication files.
+
 ## Power protection
 
 - The TPS2121 selects the higher valid USB-C or PoE-derived 5 V input. Its input overvoltage dividers, soft-start capacitor, and current-limit resistor are shown in section 09. The starting values yield about 5.75 V nominal overvoltage cutoff and 1.24 A nominal shared current limit. Verify tolerance, USB-C advertised current, inrush, and switchover with the assembled load.
