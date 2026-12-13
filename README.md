@@ -22,6 +22,7 @@ A screenless indoor chime for households where an audible doorbell can be missed
 | Audio | DFRobot DFPlayer Mini on a separate UART, with removable FAT32 microSD up to 32 GB and an internal 8 Ω speaker for prerecorded announcements. |
 | Buzzer | Separate passive piezo sounder, driven by an ESP32-S3 PWM output through a driver matched to the part. Reserve a PCB footprint or connector and an acoustic opening in the enclosure. |
 | Visual alert | 5 V SK6812 RGBW ring with a 74AHCT125 data level shifter and a translucent diffuser. |
+| Room sensing | Sensirion SHT40 on the ESP32-S3's 3.3 V I²C bus. Report room temperature and relative humidity to Home Assistant over Ethernet or Wi-Fi. |
 | Power | Isolated IEEE 802.3af PoE from the RJ45 jack or 5 V USB-C. Route both through a source selector with reverse-current blocking. Size the rail for playback, LEDs and both controllers. |
 
 For a UniFi UNVR Instant installation, a single Ethernet cable can carry LAN and PoE. Its PoE output is rated at 15.4 W per port and 40 W shared. Validate the available 5 V power after conversion with the loudest planned clip and brightest enabled light pattern running together.
@@ -49,6 +50,10 @@ Use ESPHome's LEDC PWM and RTTTL components to play tones stored in firmware. Th
 
 Test several pitches with the occupants before choosing an attention tone. Check that the buzzer and light still work with the card removed, and include the buzzer in the USB-C and PoE peak-load tests.
 
+## Room temperature and humidity
+
+Use ESPHome's `sht4x` component to publish separate temperature and relative-humidity entities, initially every 60 seconds with the sensor heater off. Give the SHT40 a small printed compartment with side vents exposed to room air when wall-mounted. Use a small daughterboard to separate it thermally from the LED ring, PoE converter, and audio electronics. Compare the installed unit with a nearby reference thermometer and hygrometer under both power modes and after prolonged LED use.
+
 ## Wall mounting and enclosure
 
 Print the front shell and rear plate in opaque PETG and the diffuser in translucent PETG. The grille is part of the front shell. The rear plate has two recessed keyhole slots for standard wall screws and printed PCB standoffs. RJ45 and USB-C face downward so plugs clear the wall. The microSD slot is accessible from the side. The printed enclosure requires no custom-molded pieces. The speaker, LEDs, electronics, wall screws and any assembly fasteners are separate hardware.
@@ -63,5 +68,6 @@ Concept drawings and requirements. The KiCad schematic and PCB layout, dimension
 - [ESPHome multi-interface networking](https://esphome.io/components/network/#multi-interface-support)
 - [ESPHome DFPlayer](https://esphome.io/components/dfplayer/) and [RGBW strip driver](https://esphome.io/components/light/esp32_rmt_led_strip/)
 - [ESPHome RTTTL buzzer](https://esphome.io/components/rtttl/)
+- [ESPHome SHT4x](https://esphome.io/components/sensor/sht4x/) and [Sensirion sensor placement guide](https://sensirion.com/resource/user_guide/sht/design_in/)
 - [UniFi Protect doorbell ring event in Home Assistant](https://www.home-assistant.io/integrations/unifiprotect/#doorbell-ring-event)
 - [UNVR Instant specifications](https://techspecs.ui.com/unifi/physical-security/unvr-instant?subcategory=physical-security-nvr)
