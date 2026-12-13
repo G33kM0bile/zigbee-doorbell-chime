@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Replace the contact entity and adjust the time and track for your appliance.
+alias: Fridge left open - USB-C prototype chime
+description: Alert once when the fridge door has stayed open for one minute.
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.replace_with_fridge_door
+    from: "off"
+    to: "on"
+    for:
+      minutes: 1
+actions:
+  - action: esphome.chime_bench_ring
+    data:
+      track: 5
+mode: single

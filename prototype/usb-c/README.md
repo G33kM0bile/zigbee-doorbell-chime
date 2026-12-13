@@ -1,6 +1,6 @@
-# USB-C doorbell chime prototype
+# USB-C home automation chime prototype
 
-Build one chime from off-the-shelf modules. A press on the G4 Doorbell reaches Home Assistant through the UNVR Instant and UniFi Protect. Home Assistant sends a track number over Wi-Fi to the ESP32-S3. The chime flashes the RGBW ring and plays the selected microSD recording. The mute button works locally. This build covers audio, flash, and mute. The custom PCB, PoE, Zigbee, and piezo are later stages.
+Build one chime from off-the-shelf modules. A Home Assistant automation sends a track number over Wi-Fi to the ESP32-S3. The chime flashes the RGBW ring and plays the selected microSD recording. The mute button works locally. This build covers audio, flash, and mute. The custom PCB, PoE, Zigbee, and piezo are later stages.
 
 ## Parts for one
 
@@ -46,23 +46,26 @@ Fit the 100 nF capacitor across shifter pins 14 and 7, the 100 µF across DFPlay
 3. Use ESPHome **2026.11.3 or newer**. Run `esphome config chime-bench.yaml`, then `esphome run chime-bench.yaml`, or install from ESPHome Device Builder. Wire the bench hardware after flashing the bare board. Add **Chime Bench** in Home Assistant's ESPHome integration and press **Test ring** on its device page.
 4. Adjust **Volume** from 0 to 30. It is saved locally. Pressing the physical button toggles **Audio mute**. Three red pixels stay on while muted, and the remaining pixels still flash. Muting stops playback in progress. After power-up the chime starts unmuted with the saved volume.
 
-## G4 Doorbell in Home Assistant
+## Home Assistant automation examples
 
-1. Add or reconfigure the [UniFi Protect integration](https://www.home-assistant.io/integrations/unifiprotect/#doorbell-ring-event) with **API key and local user**. The G4 ring event requires the local user connection.
-2. Find the G4's `event.*` entity on its Protect device page. Press the actual doorbell once and verify its event type is `ring`.
-3. Create one automation in the UI and paste [g4-doorbell.automation.yaml](g4-doorbell.automation.yaml) into its YAML editor. Replace `event.replace_with_g4_doorbell` with your entity ID. The [Event received](https://www.home-assistant.io/triggers/event.received/) trigger calls `esphome.chime_bench_ring`. If you rename the ESPHome node, select its corresponding action.
-4. Set `track: 1` for English or `track: 2` for Norwegian. Other automations can call the same action with their own track number. The existing UniFi chimes can remain enabled.
+Every example calls `esphome.chime_bench_ring` with a track number. If you rename the ESPHome node, select its corresponding action in Home Assistant.
+
+- **Smart doorbell.** Paste [smart-doorbell.automation.yaml](smart-doorbell.automation.yaml) into a new automation's YAML editor. For an `event.*` entity, replace the example entity ID and use the event type emitted by your doorbell. If your integration exposes a device trigger or binary sensor, select the trigger it provides and keep the same chime action. Use track 1 for the English recording or 2 for Norwegian.
+- **Fridge or freezer left open.** Paste [contact-left-open.automation.yaml](contact-left-open.automation.yaml) into a new automation. Set the contact sensor entity and check that it reports `on` when open. The example plays track 5 after one minute. Add `mp3/0005.mp3` to the card, or set the track to match your recording. For a freezer, select its contact sensor and recording.
+
+For a washer or dryer, use the appliance's completion event or a power threshold that only counts after a cycle has started. For a temperature alert, trigger on crossing the chosen threshold. For a door or window opening immediately, trigger on its contact sensor changing from closed to open. Assign each automation its own track. [Home Assistant trigger reference](https://www.home-assistant.io/docs/automation/trigger/)
 
 ## Acceptance tests
 
 | Test | Expected result |
 | --- | --- |
 | Run **Test ring** | Track 1 and three white pulses. No reboot or electrical noise. |
-| Press the actual G4 | One announcement and one set of pulses. Restarting Home Assistant or reconnecting Protect produces no ring. |
-| Change the automation to track 2 | The next G4 press plays the Norwegian recording. |
-| Press mute during a longer track | Audio stops, three pixels turn red, and another G4 press flashes silently. The red pixels stay on through the flash. |
+| Press the smart doorbell | One announcement and one set of pulses. For the event-based example, restarting Home Assistant or reconnecting the integration produces no ring. |
+| Change the doorbell automation to track 2 | The next press plays the Norwegian recording. |
+| Test the fridge or freezer contact automation | The chime stays idle if you close the door within one minute. Leaving it open long enough plays the appliance's recording once. |
+| Press mute during a longer track | Audio stops and three pixels turn red. Trigger another alert and confirm it flashes silently with the red pixels still on. |
 | Press mute again | Red pixels clear. The next ring plays at the previous volume. |
-| Disconnect Home Assistant temporarily | The physical button keeps working. After reconnecting, a new G4 ring follows the current mute state. |
+| Disconnect Home Assistant temporarily | The physical button keeps working. After reconnecting, a new alert follows the current mute state. |
 | Boot with the card removed | **Test ring** still flashes. Power off before reinserting the card. |
 | Try repeated rings from the usual seats with the TV on | The flash is visible and the words are intelligible without the system restarting. Record the volume, location, and feedback. |
 

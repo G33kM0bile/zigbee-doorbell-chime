@@ -1,12 +1,12 @@
-# Zigbee doorbell chime
+# Home automation chime
 
-A screenless indoor chime for households where an audible doorbell can be missed. Its built-in speaker plays prerecorded voice alerts alongside a diffused RGBW light. Home Assistant selects the announcement, language, and speaker volume. The recordings live on a removable microSD card. An accessible button mutes audio locally.
+A screenless indoor chime that turns Home Assistant events into prerecorded voice announcements and RGBW light alerts. Use it when a smart doorbell rings, a washer or dryer finishes, a temperature crosses a threshold, a door or window opens, or a fridge or freezer is left open. Home Assistant selects the recording from the removable microSD card. A physical button mutes the speaker while keeping the light active.
 
 ![Wall-mounted chime with printed front shell, diffuser ring and backplate](design/printable-enclosure.png)
 
 ## USB-C bench prototype
 
-The [parts list, wiring guide and test plan](prototype/usb-c/README.md) cover a prototype built from off-the-shelf parts, with ESPHome firmware and a Home Assistant automation for the UniFi G4 Doorbell.
+The [USB-C prototype guide](prototype/usb-c/README.md) includes a parts list, wiring, ESPHome firmware, and Home Assistant examples for a smart doorbell and a fridge or freezer door left open.
 
 ## Design views
 
@@ -33,20 +33,25 @@ The [parts list, wiring guide and test plan](prototype/usb-c/README.md) cover a 
 | I²C expansion | Internal four-pin keyed header carrying 3.3 V, GND, SDA and SCL for future sensors. |
 | Power | Isolated IEEE 802.3af PoE from the RJ45 jack or 5 V USB-C, selected by a TPS2121 with reverse-current blocking, current limiting and soft start. Size the rail for playback, LEDs and both controllers. |
 
-For a UniFi UNVR Instant installation, a single Ethernet cable can carry LAN and PoE. Its PoE output is rated at 15.4 W per port and 40 W shared. Validate the available 5 V power after conversion with the loudest planned clip and brightest enabled light pattern running together.
+With a compatible PoE switch or injector, one Ethernet cable carries data and power. Validate the available 5 V power after conversion while playing the loudest clip and running the brightest light pattern together.
 
 ## Home Assistant and multilingual voice alerts
 
-Trigger the doorbell announcement from the UniFi Protect ring event. Home Assistant needs a local Protect account to receive that event. A separate automation can relay an existing fire-alarm event as a supplementary voice and light alert. Configure one delivery path per chime so each event triggers one announcement.
+Create a Home Assistant automation with the trigger for your sensor, appliance, or smart doorbell. The automation passes a track number to the chime. A separate automation can relay an existing fire-alarm event as a supplementary voice and light alert. Configure one delivery path per chime so each event triggers one announcement.
 
 Example track assignments for English and Norwegian recordings:
 
 | Alert | English recording | Norwegian recording |
 | --- | --- | --- |
-| Front door | `/mp3/0001.mp3` — “Someone is ringing the doorbell.” | `/mp3/0101.mp3` — «Noen ringer på døren.» |
-| Back door | `/mp3/0002.mp3` — “Someone is at the back door.” | `/mp3/0102.mp3` — «Noen står ved bakdøren.» |
+| Smart doorbell rings | `/mp3/0001.mp3` — “Someone is ringing the doorbell.” | `/mp3/0002.mp3` — «Det ringer på døren.» |
 | Package | `/mp3/0003.mp3` — “A package has arrived.” | `/mp3/0103.mp3` — «Det har kommet en pakke.» |
 | Fire alarm | `/mp3/0004.mp3` — “Fire alarm!” | `/mp3/0104.mp3` — «Brannalarm!» |
+| Fridge door left open | `/mp3/0005.mp3` — “The fridge door is still open.” | `/mp3/0105.mp3` — «Kjøleskapsdøren står fortsatt åpen.» |
+| Washer finishes | `/mp3/0006.mp3` — “The washing machine is finished.” | `/mp3/0106.mp3` — «Vaskemaskinen er ferdig.» |
+| Dryer finishes | `/mp3/0007.mp3` — “The dryer is finished.” | `/mp3/0107.mp3` — «Tørketrommelen er ferdig.» |
+| Temperature rises above a threshold | `/mp3/0008.mp3` — “The room is too warm.” | `/mp3/0108.mp3` — «Rommet er for varmt.» |
+| Door or window opens | `/mp3/0009.mp3` — “A door or window has opened.” | `/mp3/0109.mp3` — «En dør eller et vindu er åpnet.» |
+| Freezer door left open | `/mp3/0010.mp3` — “The freezer door is still open.” | `/mp3/0110.mp3` — «Fryserdøren står fortsatt åpen.» |
 
 Multiple languages can share one card. Set the language per chime in Home Assistant, then map each event to the matching track number. For Zigbee, turn on the assigned momentary endpoint. For Ethernet or Wi-Fi, pass the track number to the ESPHome playback action. Replacing a numbered recording on the card keeps the existing mapping usable. Adding a language means adding its numbered recordings and mapping them in Home Assistant.
 
@@ -62,7 +67,7 @@ MP3 is the baseline for numbered playback. Test actual WAV files separately if n
 
 ## Buzzer and siren-style tones
 
-Use ESPHome's LEDC PWM and RTTTL components to play tones stored in firmware. The buzzer can sound without the DFPlayer or microSD card. Home Assistant can select a tone on its own or pair a short attention tone with a voice announcement and the RGBW light. Play tones before or between announcements so the speech stays clear. A standard doorbell press can still use the same single automation.
+Use ESPHome's LEDC PWM and RTTTL components to play tones stored in firmware. The buzzer can sound without the DFPlayer or microSD card. Home Assistant can select a tone on its own or pair a short attention tone with a voice announcement and the RGBW light. Play tones before or between announcements so the speech stays clear.
 
 Test several pitches with the occupants before choosing an attention tone. Check that the buzzer and light still work with the card removed, and include the buzzer in the USB-C and PoE peak-load tests.
 
@@ -85,7 +90,7 @@ Print the front shell and rear plate in opaque PETG and the diffuser in transluc
 
 The [Rev B KiCad project](hardware/chime.kicad_pro) contains an editable [schematic](hardware/chime.kicad_sch) and a [PDF review copy](hardware/chime.pdf). Keep the project, schematic, `sym-lib-table`, and `Chime.kicad_sym` together. See [schematic review notes](hardware/README.md) for the interfaces that still need part selection and bench validation.
 
-The [Rev B PCB routing draft](hardware/chime.kicad_pcb) has a [top-side plot](hardware/pcb-placement.svg) showing the port locations and speaker opening. See the [hardware review](hardware/README.md) for routing status and the circuits awaiting final parts. The volume, mute, and router behavior are firmware requirements. Firmware, dimensioned enclosure CAD, and STL files remain pending.
+The [Rev B PCB routing draft](hardware/chime.kicad_pcb) has a [top-side plot](hardware/pcb-placement.svg) showing the port locations and speaker opening. See the [hardware review](hardware/README.md) for routing status and the circuits awaiting final parts. The USB-C prototype firmware compiles and awaits bench testing. Firmware for the integrated board, dimensioned enclosure CAD, and STL files remain pending.
 
 ## References
 
@@ -95,8 +100,7 @@ The [Rev B PCB routing draft](hardware/chime.kicad_pcb) has a [top-side plot](ha
 - [ESPHome RTTTL buzzer](https://esphome.io/components/rtttl/)
 - [ESPHome SHT4x](https://esphome.io/components/sensor/sht4x/) and [Sensirion sensor placement guide](https://sensirion.com/resource/user_guide/sht/design_in/)
 - [ESPHome VEML7700](https://esphome.io/components/sensor/veml7700/) and [Espressif ADC calibration](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_calibration.html)
-- [UniFi Protect doorbell ring event in Home Assistant](https://www.home-assistant.io/integrations/unifiprotect/#doorbell-ring-event)
-- [UNVR Instant specifications](https://techspecs.ui.com/unifi/physical-security/unvr-instant?subcategory=physical-security-nvr)
+- [Home Assistant automation triggers](https://www.home-assistant.io/docs/automation/trigger/)
 
 ## License
 
