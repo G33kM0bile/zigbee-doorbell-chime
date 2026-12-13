@@ -23,6 +23,9 @@ A screenless indoor chime for households where an audible doorbell can be missed
 | Buzzer | Separate passive piezo sounder, driven by an ESP32-S3 PWM output through a driver matched to the part. Reserve a PCB footprint or connector and an acoustic opening in the enclosure. |
 | Visual alert | 5 V SK6812 RGBW ring with a 74AHCT125 data level shifter and a translucent diffuser. |
 | Room sensing | Sensirion SHT40 on the ESP32-S3's 3.3 V I²C bus. Report room temperature and relative humidity to Home Assistant over Ethernet or Wi-Fi. |
+| Ambient light | VEML7700 on the shared 3.3 V I²C bus. Use the room light level to set RGBW alert brightness locally. |
+| 5 V rail monitor | Filtered resistor divider from the shared 5 V rail after the USB-C/PoE power selector to an ESP32-S3 ADC1 input. Publish the calibrated voltage as a diagnostic entity. |
+| I²C expansion | Internal four-pin keyed header carrying 3.3 V, GND, SDA and SCL for future sensors. |
 | Power | Isolated IEEE 802.3af PoE from the RJ45 jack or 5 V USB-C. Route both through a source selector with reverse-current blocking. Size the rail for playback, LEDs and both controllers. |
 
 For a UniFi UNVR Instant installation, a single Ethernet cable can carry LAN and PoE. Its PoE output is rated at 15.4 W per port and 40 W shared. Validate the available 5 V power after conversion with the loudest planned clip and brightest enabled light pattern running together.
@@ -54,6 +57,13 @@ Test several pitches with the occupants before choosing an attention tone. Check
 
 Use ESPHome's `sht4x` component to publish separate temperature and relative-humidity entities, initially every 60 seconds with the sensor heater off. Give the SHT40 a small printed compartment with side vents exposed to room air when wall-mounted. Use a small daughterboard to separate it thermally from the LED ring, PoE converter, and audio electronics. Compare the installed unit with a nearby reference thermometer and hygrometer under both power modes and after prolonged LED use.
 
+## Ambient light, power diagnostics and expansion
+
+- Place the VEML7700 behind a small opening with an opaque barrier between it and the RGBW diffuser. Use a recent reading taken while the ring is off to set the alert brightness. Keep a visible minimum and use a fixed fallback brightness if a valid reading is unavailable. This runs on the chime without an added Home Assistant automation.
+- Choose the voltage divider for the ADC input range across the full expected 5 V rail tolerance, and reserve space for a filter capacitor and a rail test pad. Check the reported voltage against a multimeter under USB-C and PoE. Use an oscilloscope to check for short dips during simultaneous playback, buzzer and LED load.
+- Label the I²C header signals on the PCB and use 3.3 V sensors with addresses distinct from the onboard SHT40 and VEML7700. Check the combined pull-up resistance when connecting expansion boards.
+- PIR motion sensing is out of scope for the first PCB.
+
 ## Wall mounting and enclosure
 
 Print the front shell and rear plate in opaque PETG and the diffuser in translucent PETG. The grille is part of the front shell. The rear plate has two recessed keyhole slots for standard wall screws and printed PCB standoffs. RJ45 and USB-C face downward so plugs clear the wall. The microSD slot is accessible from the side. The printed enclosure requires no custom-molded pieces. The speaker, LEDs, electronics, wall screws and any assembly fasteners are separate hardware.
@@ -69,5 +79,6 @@ Concept drawings and requirements. The KiCad schematic and PCB layout, dimension
 - [ESPHome DFPlayer](https://esphome.io/components/dfplayer/) and [RGBW strip driver](https://esphome.io/components/light/esp32_rmt_led_strip/)
 - [ESPHome RTTTL buzzer](https://esphome.io/components/rtttl/)
 - [ESPHome SHT4x](https://esphome.io/components/sensor/sht4x/) and [Sensirion sensor placement guide](https://sensirion.com/resource/user_guide/sht/design_in/)
+- [ESPHome VEML7700](https://esphome.io/components/sensor/veml7700/) and [Espressif ADC calibration](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_calibration.html)
 - [UniFi Protect doorbell ring event in Home Assistant](https://www.home-assistant.io/integrations/unifiprotect/#doorbell-ring-event)
 - [UNVR Instant specifications](https://techspecs.ui.com/unifi/physical-security/unvr-instant?subcategory=physical-security-nvr)
