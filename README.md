@@ -14,11 +14,23 @@ An RGBW light makes alerts visible, and a physical mute button keeps the light a
 
 ![Wall-mounted chime with printed front shell, diffuser ring and backplate](design/printable-enclosure.png)
 
+## Planned editions
+
+Both editions use the same numbered MP3 files on microSD and let Home Assistant select a recording over Zigbee. Both act as always-on Zigbee routers and include a speaker, an RGBW ring, a physical audio mute button, and a 3D-printable wall enclosure.
+
+| | Lite | Pr0 |
+| --- | --- | --- |
+| Controllers | One ESP32-H2 handles Zigbee, playback, RGBW and mute | ESP32-H2 for Zigbee and ESP32-S3 for playback, networking and sensors |
+| Power | 5 V USB-C | 5 V USB-C or isolated PoE |
+| Connectivity | Zigbee via the home's coordinator | Zigbee, Wi-Fi, wired Ethernet and a BLE proxy |
+| Extras | The core chime functions above | Piezo tones, temperature and humidity, ambient light, 5 V rail monitoring, I²C expansion, and an optional LD2410C presence radar |
+| Build status | [Single-H2 prototype plan](prototype/usb-c/HANDOVER.md#lite-single-h2-prototype) | [Rev B KiCad routing draft](hardware/README.md) |
+
 ## USB-C bench prototype
 
 The [USB-C prototype guide](prototype/usb-c/README.md) includes a parts list, wiring, ESPHome firmware, and Home Assistant examples for a smart doorbell and a fridge or freezer door left open.
 
-The bench prototype uses Wi-Fi to test custom voice playback, track selection, and mute. Zigbee control is planned for the integrated board.
+The current ESP32-S3 bench prototype uses Wi-Fi to test playback, track selection, and mute. The next milestone is to reuse the chime hardware with an ESP32-H2 and play two tracks through a Zigbee coordinator.
 
 An [optional LD2410C radar daughterboard](prototype/usb-c/LD2410C.md) lets you test room presence detection and check for false readings during speaker playback.
 
@@ -29,7 +41,7 @@ An [optional LD2410C radar daughterboard](prototype/usb-c/LD2410C.md) lets you t
 - [Three-part FDM-printable enclosure](design/printable-enclosure.png)
 - [Assembled wall chime and internal-speaker cutaway](design/wall-mounted-product.png)
 
-## Electronics and connectivity
+## Pr0 electronics and connectivity
 
 | Function | Proposed implementation |
 | --- | --- |

@@ -8,7 +8,13 @@
 - **Validation and scope.** Both ESPHome configurations passed validation and the radar-enabled firmware compiled with ESPHome 2026.11.3. Hardware validation is pending for BUSY timing, startup noise, power droop, radar false detections, and the alert automations. The integrated Rev B PCB is a routing draft.
 - **Optional radar.** The [LD2410C daughterboard](LD2410C.md) takes fused 5 V and uses its own 256000-baud UART on GPIO4 (ESP TX) and GPIO5 (ESP RX). Enable the [optional package](packages/ld2410c.yaml) to compare idle, light-only, speaker-only, and combined runs in an empty room. If only playback causes detections, retest with the radar on a stand and check its 5 V rail.
 
-## Rev B architecture
+## Lite single-H2 prototype
+
+- Use one ESP32-H2-DevKitM-1 powered from the USB-C prototype's fused 5 V rail. Reuse the DFPlayer, FAT32 microSD, speaker, level shifter, RGBW ring and physical mute button. The H2 handles both playback and Zigbee routing.
+- Proposed GPIOs are TX 10 and RX 11 for the DFPlayer, GPIO12 for active-low BUSY, GPIO22 for RGBW data through the level shifter, GPIO2 for mute and GPIO3 for a recessed Zigbee pair/reset button. [ESP32-H2-DevKitM-1 pinout](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32h2/esp32-h2-devkitm-1/user_guide.html)
+- The first acceptance test is pairing as a router, selecting two distinct MP3 tracks from Home Assistant, and confirming that the RGBW alert and local mute behave as on the Wi-Fi bench. An ESPHome configuration sketch with router mode and one track switch passed schema validation. Pairing, mesh forwarding and chime operation still need hardware tests.
+
+## Pr0 Rev B architecture
 
 - The ESP32-S3 runs ESPHome for playback, RGBW alerts, Wi-Fi, Ethernet and BLE proxy. The ESP32-H2 runs as a standalone, always-on Zigbee router. Current ESPHome supports `zigbee.router: true` on the H2. Validate pairing, packet forwarding and endpoint control with the chosen coordinator. Espressif's Zigbee SDK is another firmware option if testing exposes a limitation. [ESPHome Zigbee router configuration](https://esphome.io/components/zigbee/#configuration-variables)
 - Rev B already has the active-low `DF_BUSY` connection between the DFPlayer and S3 GPIO15. Its one-way `ZB_TO_S3` link can carry track requests from H2 GPIO0 to S3 GPIO4. The proposed first protocol is 3.3 V UART, 115200 baud, 8N1, and newline-terminated ASCII such as `PLAY 1\n` with track numbers 1–2999. The S3 should reject unknown or oversized frames and call the same alert handler as Wi-Fi. An acknowledgment path would need a return signal. Any radar added to Rev B will need a pin assignment that leaves this link free.
