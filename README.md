@@ -1,6 +1,14 @@
 # Home automation chime
 
-A screenless indoor chime that turns Home Assistant events into prerecorded voice announcements and RGBW light alerts. Use it when a smart doorbell rings, a washer or dryer finishes, a temperature crosses a threshold, a door or window opens, or a fridge or freezer is left open. Home Assistant selects the recording from the removable microSD card. A physical button mutes the speaker while keeping the light active.
+A chime for Home Assistant that plays prerecorded announcements from microSD and flashes an RGBW light. A physical button mutes the speaker while keeping light alerts active.
+
+## Example use cases
+
+- Doorbell rings
+- Washer or dryer finishes
+- Temperature crosses a threshold
+- Door or window opens
+- Fridge or freezer is left open
 
 ![Wall-mounted chime with printed front shell, diffuser ring and backplate](design/printable-enclosure.png)
 
