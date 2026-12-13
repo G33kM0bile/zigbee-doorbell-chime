@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "ChimePCB")(type "KiCad")(uri "${KIPRJMOD}/ChimePCB.pretty")(options "")(descr "Chime PCB footprints"))
+)

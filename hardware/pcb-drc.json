@@ -1,0 +1,884 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-13T20:56:18+0000",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [
+        {
+            "description": "No pad found for pin 3 (/MDI_RCT) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 129.5
+                    },
+                    "uuid": "a117bee3-a088-490b-a363-9836640786bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 2 (/MDI_RX_N) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 129.5
+                    },
+                    "uuid": "a117bee3-a088-490b-a363-9836640786bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 1 (/MDI_RX_P) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 129.5
+                    },
+                    "uuid": "a117bee3-a088-490b-a363-9836640786bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 4 (/MDI_TCT) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 129.5
+                    },
+                    "uuid": "a117bee3-a088-490b-a363-9836640786bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 6 (/MDI_TX_N) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 129.5
+                    },
+                    "uuid": "a117bee3-a088-490b-a363-9836640786bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 5 (/MDI_TX_P) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 129.5
+                    },
+                    "uuid": "a117bee3-a088-490b-a363-9836640786bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 7 (/POE_A1) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 129.5
+                    },
+                    "uuid": "a117bee3-a088-490b-a363-9836640786bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 8 (/POE_A2) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 129.5
+                    },
+                    "uuid": "a117bee3-a088-490b-a363-9836640786bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 9 (/POE_B1) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 129.5
+                    },
+                    "uuid": "a117bee3-a088-490b-a363-9836640786bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 10 (/POE_B2) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 129.5
+                    },
+                    "uuid": "a117bee3-a088-490b-a363-9836640786bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 3 (/+3V3) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 122.0,
+                        "y": 115.0
+                    },
+                    "uuid": "41c98296-4570-4cc7-8176-48b5019c92e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 1 (/+5V_SYS) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 122.0,
+                        "y": 115.0
+                    },
+                    "uuid": "41c98296-4570-4cc7-8176-48b5019c92e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 2 (/GND) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 122.0,
+                        "y": 115.0
+                    },
+                    "uuid": "41c98296-4570-4cc7-8176-48b5019c92e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J3.2 (/+3V3) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J3.3 (/+3V3) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J2.5 (/ETH_CS_N) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J2.6 (/ETH_IRQ_N) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J3.6 (/ETH_MISO) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J2.3 (/ETH_MOSI) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J3.5 (/ETH_RST_N) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J2.4 (/ETH_SCK) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J2.1 (/GND) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J2.2 (/GND) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J3.1 (/GND) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J1.3 (/MDI_RCT) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J1.2 (/MDI_RX_N) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J1.1 (/MDI_RX_P) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J1.4 (/MDI_TCT) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J1.6 (/MDI_TX_N) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J1.5 (/MDI_TX_P) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J3.7 in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J2.7 in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin J3.4 in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 126.5
+                    },
+                    "uuid": "2d00e4f1-1fa1-4c4c-939d-28f2e405b9e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 6 (/GND) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 67.0,
+                        "y": 110.0
+                    },
+                    "uuid": "3e33c964-79fc-4ff5-bbf7-3aa4b4db5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 5 (/POE_5V) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 67.0,
+                        "y": 110.0
+                    },
+                    "uuid": "3e33c964-79fc-4ff5-bbf7-3aa4b4db5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 1 (/POE_A1) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 67.0,
+                        "y": 110.0
+                    },
+                    "uuid": "3e33c964-79fc-4ff5-bbf7-3aa4b4db5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 2 (/POE_A2) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 67.0,
+                        "y": 110.0
+                    },
+                    "uuid": "3e33c964-79fc-4ff5-bbf7-3aa4b4db5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 3 (/POE_B1) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 67.0,
+                        "y": 110.0
+                    },
+                    "uuid": "3e33c964-79fc-4ff5-bbf7-3aa4b4db5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 4 (/POE_B2) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 67.0,
+                        "y": 110.0
+                    },
+                    "uuid": "3e33c964-79fc-4ff5-bbf7-3aa4b4db5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 2 (/+5V_SYS) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U9",
+                    "pos": {
+                        "x": 68.0,
+                        "y": 91.5
+                    },
+                    "uuid": "dcc35aad-e2bd-466f-8877-54aa351a2b1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 3 (/GND) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U9",
+                    "pos": {
+                        "x": 68.0,
+                        "y": 91.5
+                    },
+                    "uuid": "dcc35aad-e2bd-466f-8877-54aa351a2b1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 5 (/PIEZO_N) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U9",
+                    "pos": {
+                        "x": 68.0,
+                        "y": 91.5
+                    },
+                    "uuid": "dcc35aad-e2bd-466f-8877-54aa351a2b1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 4 (/PIEZO_P) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U9",
+                    "pos": {
+                        "x": 68.0,
+                        "y": 91.5
+                    },
+                    "uuid": "dcc35aad-e2bd-466f-8877-54aa351a2b1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 1 (/PIEZO_PWM) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U9",
+                    "pos": {
+                        "x": 68.0,
+                        "y": 91.5
+                    },
+                    "uuid": "dcc35aad-e2bd-466f-8877-54aa351a2b1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 1 (/+3V3) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U10",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 78.0
+                    },
+                    "uuid": "5f13c9e5-11c9-42a6-84f8-0dcfa78ac8a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 2 (/GND) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U10",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 78.0
+                    },
+                    "uuid": "5f13c9e5-11c9-42a6-84f8-0dcfa78ac8a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 4 (/I2C_SCL) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U10",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 78.0
+                    },
+                    "uuid": "5f13c9e5-11c9-42a6-84f8-0dcfa78ac8a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 3 (/I2C_SDA) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U10",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 78.0
+                    },
+                    "uuid": "5f13c9e5-11c9-42a6-84f8-0dcfa78ac8a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 1 (/+3V3) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U11",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 88.5
+                    },
+                    "uuid": "d738755c-7958-4eda-90e4-6355cf6ce796"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 2 (/GND) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U11",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 88.5
+                    },
+                    "uuid": "d738755c-7958-4eda-90e4-6355cf6ce796"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 4 (/I2C_SCL) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U11",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 88.5
+                    },
+                    "uuid": "d738755c-7958-4eda-90e4-6355cf6ce796"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 3 (/I2C_SDA) in schematic.",
+            "items": [
+                {
+                    "description": "Footprint U11",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 88.5
+                    },
+                    "uuid": "d738755c-7958-4eda-90e4-6355cf6ce796"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        }
+    ],
+    "source": "chime.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad B7 [/USB_DM] of J1 on F.Cu",
+                    "pos": {
+                        "x": 132.25,
+                        "y": 132.12
+                    },
+                    "uuid": "0a6ed029-46a2-4237-bba5-49c5f2508b75"
+                },
+                {
+                    "description": "Pad A7 [/USB_DM] of J1 on F.Cu",
+                    "pos": {
+                        "x": 133.25,
+                        "y": 132.12
+                    },
+                    "uuid": "f78ff77b-43be-4717-a86e-267d939b7c9b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 13 [/USB_DM] of U7 on F.Cu",
+                    "pos": {
+                        "x": 59.25,
+                        "y": 68.48
+                    },
+                    "uuid": "19e6da30-5577-49e7-a39a-f6e3181460c4"
+                },
+                {
+                    "description": "Pad B7 [/USB_DM] of J1 on F.Cu",
+                    "pos": {
+                        "x": 132.25,
+                        "y": 132.12
+                    },
+                    "uuid": "0a6ed029-46a2-4237-bba5-49c5f2508b75"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad A6 [/USB_DP] of J1 on F.Cu",
+                    "pos": {
+                        "x": 132.75,
+                        "y": 132.12
+                    },
+                    "uuid": "cae8837f-7970-42b1-ad43-3505f9172c9d"
+                },
+                {
+                    "description": "Pad B6 [/USB_DP] of J1 on F.Cu",
+                    "pos": {
+                        "x": 133.75,
+                        "y": 132.12
+                    },
+                    "uuid": "ee026bb0-8093-459a-9ed3-9ef870c1e5c9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 14 [/USB_DP] of U7 on F.Cu",
+                    "pos": {
+                        "x": 59.25,
+                        "y": 69.75
+                    },
+                    "uuid": "5da0bfc3-d566-492e-af0b-77090234cce3"
+                },
+                {
+                    "description": "Pad A6 [/USB_DP] of J1 on F.Cu",
+                    "pos": {
+                        "x": 132.75,
+                        "y": 132.12
+                    },
+                    "uuid": "cae8837f-7970-42b1-ad43-3505f9172c9d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": []
+}

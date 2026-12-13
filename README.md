@@ -1,6 +1,6 @@
 # Zigbee doorbell chime
 
-A screenless indoor chime for households where an audible doorbell can be missed. Its built-in speaker plays prerecorded voice alerts, such as “Someone is ringing the doorbell,” alongside a diffused RGBW light. Home Assistant selects the announcement and its language. The recordings live on a removable microSD card. Day-to-day use requires no app or controls.
+A screenless indoor chime for households where an audible doorbell can be missed. Its built-in speaker plays prerecorded voice alerts alongside a diffused RGBW light. Home Assistant selects the announcement, language, and speaker volume. The recordings live on a removable microSD card. An accessible button mutes audio locally.
 
 ![Wall-mounted chime with printed front shell, diffuser ring and backplate](design/printable-enclosure.png)
 
@@ -17,12 +17,12 @@ A screenless indoor chime for households where an audible doorbell can be missed
 | --- | --- |
 | Main controller | ESP32-S3 running ESPHome. Handles Wi-Fi, BLE proxy, chime playback and RGBW light. |
 | Wired LAN | W5500 connected to the S3 over SPI. Prefer Ethernet and use Wi-Fi as the fallback where configured. |
-| Zigbee | ESP32-H2 running ESPHome as a dedicated Zigbee end device, paired with the Home Assistant coordinator. Each supported track can have a momentary on/off endpoint. |
+| Zigbee | ESP32-H2 running ESPHome as an always-awake Zigbee router. It joins the existing Zigbee coordinator, forwards mesh traffic, and can expose momentary on/off endpoints for individual tracks. |
 | Interprocessor link | 3.3 V UART with shared ground. The H2 sends a framed track command, and the S3 uses the same playback routine for Zigbee and IP triggers. |
 | Bluetooth | ESPHome Bluetooth LE proxy via the S3 and Home Assistant's native API. Proxy traffic can use Ethernet while the H2 handles Zigbee on its own radio. |
 | Audio | DFRobot DFPlayer Mini on a separate UART, with removable FAT32 microSD up to 32 GB and an internal 8 Ω speaker for prerecorded announcements. |
 | Buzzer | Separate passive piezo sounder, driven by an ESP32-S3 PWM output through a driver matched to the part. Reserve a PCB footprint or connector and an acoustic opening in the enclosure. |
-| Visual alert | 5 V SK6812 RGBW ring with a TXU0101 data level shifter and a translucent diffuser. Its supply has a 2410/6125 time-delay fuse and a TPS2553-1 latch-off current limiter. |
+| Visual alert | 5 V SK6812 RGBW ring with a TXU0101 data level shifter and a translucent diffuser. Its supply has a 2410/6125 time-delay fuse and a TPS2553-1 latch-off current limiter. A few steady red pixels indicate mute. |
 | Room sensing | Sensirion SHT40 on the ESP32-S3's 3.3 V I²C bus. Report room temperature and relative humidity to Home Assistant over Ethernet or Wi-Fi. |
 | Ambient light | VEML7700 on the shared 3.3 V I²C bus. Use the room light level to set RGBW alert brightness locally. |
 | 5 V rail monitor | Filtered resistor divider from the shared 5 V rail after the USB-C/PoE power selector to an ESP32-S3 ADC1 input. Publish the calibrated voltage as a diagnostic entity. |
@@ -47,6 +47,13 @@ Example track assignments for English and Norwegian recordings:
 Multiple languages can share one card. Set the language per chime in Home Assistant, then map each event to the matching track number. For Zigbee, turn on the assigned momentary endpoint. For Ethernet or Wi-Fi, pass the track number to the ESPHome playback action. Replacing a numbered recording on the card keeps the existing mapping usable. Adding a language means adding its numbered recordings and mapping them in Home Assistant.
 
 MP3 is the baseline for numbered playback. Test actual WAV files separately if native WAV support is needed. Run the RGBW pattern independently of playback so a missing card or recording still produces a visible alert. Test spoken-word clarity and light visibility from the occupants' usual seats while the TV is on.
+
+## Volume and mute
+
+- The ESP32-S3 sets DFPlayer volume over UART with ESPHome's `dfplayer.set_volume` action. Expose a 0–30 volume control in Home Assistant and remember the selected level across restarts.
+- A normally open button on the enclosure connects J10 pin 1 to GND on pin 2. Use GPIO16 on the S3 with its internal pull-up, active-low logic, and debounce. One press toggles mute locally, including when Home Assistant is offline.
+- While muted, silence the speaker and piezo, including any sound already playing. Keep visual alerts active. Reserve a few steady red pixels for mute status and use the remaining pixels for alerts. Pressing again clears the red indicator and restores the previous volume.
+- The H2 stays available to route Zigbee traffic during mute. Its ESPHome Zigbee configuration uses `router: true` and `power_source: MAINS_SINGLE_PHASE`. Verify packet forwarding and track selection on the intended coordinator during commissioning.
 
 ## Buzzer and siren-style tones
 
@@ -73,7 +80,7 @@ Print the front shell and rear plate in opaque PETG and the diffuser in transluc
 
 The [Rev B KiCad project](hardware/chime.kicad_pro) contains an editable [schematic](hardware/chime.kicad_sch) and a [PDF review copy](hardware/chime.pdf). Keep the project, schematic, `sym-lib-table`, and `Chime.kicad_sym` together. See [schematic review notes](hardware/README.md) for the interfaces that still need part selection and bench validation.
 
-The [first KiCad PCB placement](hardware/chime.kicad_pcb) has a [top-side plot](hardware/pcb-placement.svg) showing the connector positions and speaker opening. It fixes the initial board outline and component placement. Routing, final footprints, dimensioned enclosure and STL files, and ESPHome firmware are pending. Before fabrication, prototype both controllers, verify repeated rings and track selection while BLE is scanning, check Ethernet and Wi-Fi failover, test both power sources and backfeed prevention, and print samples for diffuser uniformity and screw fit.
+The [Rev B PCB routing draft](hardware/chime.kicad_pcb) has a [top-side plot](hardware/pcb-placement.svg) showing the port locations and speaker opening. See the [hardware review](hardware/README.md) for routing status and the circuits awaiting final parts. The volume, mute, and router behavior are firmware requirements. Firmware, dimensioned enclosure CAD, and STL files remain pending.
 
 ## References
 

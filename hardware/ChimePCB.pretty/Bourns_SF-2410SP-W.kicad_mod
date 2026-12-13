@@ -1,0 +1,89 @@
+(footprint "Bourns_SF-2410SP-W"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" ""
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "a6b7d904-f13a-4845-a6ce-30f95e10d54c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "4f749a8a-dd75-4664-9ecd-6d494dc37816")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2d9e1bfd-e0fd-4ec5-8dee-845462b3ffdd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "699324a4-120b-467a-86bb-012f553ae3eb")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_rect
+		(start -4.55 -1.75)
+		(end 4.55 1.75)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "0a7d61e6-ff1d-4020-a749-3641f1142f8e")
+	)
+	(fp_rect
+		(start -3.05 -1.25)
+		(end 3.05 1.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "62a15814-5d77-495d-a1c8-1c297098025d")
+	)
+	(pad "1" smd rect
+		(at -2.9 0)
+		(size 2.8 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "b76ddcd2-5919-48dc-a0d4-8c86f1018635")
+	)
+	(pad "2" smd rect
+		(at 2.9 0)
+		(size 2.8 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "1eaac8ea-156d-4ec3-8e95-c3828a1e4533")
+	)
+	(embedded_fonts no)
+)
