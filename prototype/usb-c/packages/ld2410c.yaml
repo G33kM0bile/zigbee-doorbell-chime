@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: MIT
+uart:
+  - id: radar_uart
+    tx_pin: GPIO4
+    rx_pin: GPIO5
+    baud_rate: 256000
+    parity: NONE
+    stop_bits: 1
+
+ld2410:
+  id: presence_radar
+  uart_id: radar_uart
+
+binary_sensor:
+  - platform: ld2410
+    ld2410_id: presence_radar
+    has_target:
+      name: Radar presence
+      device_class: occupancy
+    has_moving_target:
+      name: Radar moving target
+    has_still_target:
+      name: Radar still target
+
+sensor:
+  - platform: ld2410
+    ld2410_id: presence_radar
+    moving_distance:
+      name: Radar moving target distance
+    still_distance:
+      name: Radar still target distance
+
+number:
+  - platform: ld2410
+    ld2410_id: presence_radar
+    timeout:
+      name: Radar absence timeout
+    max_move_distance_gate:
+      name: Radar max moving distance gate
+    max_still_distance_gate:
+      name: Radar max still distance gate
+
+button:
+  - platform: template
+    name: Radar test speaker
+    entity_category: diagnostic
+    on_press:
+      - script.execute:
+          id: play_announcement
+          track: 1

@@ -19,6 +19,8 @@ Build one chime from off-the-shelf modules. A Home Assistant automation sends a 
 | 1 each | 100 nF ceramic, 100 µF electrolytic, and 1,000 µF electrolytic capacitors. Electrolytics rated at least 10 V. |
 | 1 set | Breadboard or perfboard, headers, jumpers, 22 AWG power wire, power distribution terminals, 2 A DC-rated inline fuse and holder. Use a baffle or a small speaker enclosure for the listening test. |
 
+For presence experiments, the [optional LD2410C daughterboard](LD2410C.md) has separate wiring, an ESPHome package, and a speaker interference test.
+
 ## Wiring
 
 1. Flash the bare DevKit through its **USB-to-UART** port. Disconnect the computer cable before feeding power into the DevKit **5V** pin. For a later wired reflash, first unpower the bench supply and disconnect the DevKit harness.

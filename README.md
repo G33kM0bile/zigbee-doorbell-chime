@@ -20,6 +20,8 @@ The [USB-C prototype guide](prototype/usb-c/README.md) includes a parts list, wi
 
 The bench prototype uses Wi-Fi to test custom voice playback, track selection, and mute. Zigbee control is planned for the integrated board.
 
+An [optional LD2410C radar daughterboard](prototype/usb-c/LD2410C.md) lets you test room presence detection and check for false readings during speaker playback.
+
 ## Design views
 
 - [Original enclosure concept](design/original-concept.png)

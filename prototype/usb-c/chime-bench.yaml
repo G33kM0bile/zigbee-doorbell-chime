@@ -47,12 +47,18 @@ ota:
   - platform: esphome
     encryption:
 
+# Optional daughterboard. Uncomment to enable it after wiring the LD2410C.
+# packages:
+#   presence_radar: !include packages/ld2410c.yaml
+
 uart:
-  tx_pin: GPIO17
-  rx_pin: GPIO18
-  baud_rate: 9600
+  - id: dfplayer_uart
+    tx_pin: GPIO17
+    rx_pin: GPIO18
+    baud_rate: 9600
 
 dfplayer:
+  uart_id: dfplayer_uart
 
 globals:
   - id: flash_active
