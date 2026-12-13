@@ -21,12 +21,12 @@ A screenless indoor chime for households where an audible doorbell can be missed
 | Bluetooth | ESPHome Bluetooth LE proxy via the S3 and Home Assistant's native API. Proxy traffic can use Ethernet while the H2 handles Zigbee on its own radio. |
 | Audio | DFRobot DFPlayer Mini on a separate UART, with removable FAT32 microSD up to 32 GB and an internal 8 Ω speaker for prerecorded announcements. |
 | Buzzer | Separate passive piezo sounder, driven by an ESP32-S3 PWM output through a driver matched to the part. Reserve a PCB footprint or connector and an acoustic opening in the enclosure. |
-| Visual alert | 5 V SK6812 RGBW ring with a 74AHCT125 data level shifter and a translucent diffuser. |
+| Visual alert | 5 V SK6812 RGBW ring with a TXU0101 data level shifter and a translucent diffuser. Its supply has a 2410/6125 time-delay fuse and a TPS2553-1 latch-off current limiter. |
 | Room sensing | Sensirion SHT40 on the ESP32-S3's 3.3 V I²C bus. Report room temperature and relative humidity to Home Assistant over Ethernet or Wi-Fi. |
 | Ambient light | VEML7700 on the shared 3.3 V I²C bus. Use the room light level to set RGBW alert brightness locally. |
 | 5 V rail monitor | Filtered resistor divider from the shared 5 V rail after the USB-C/PoE power selector to an ESP32-S3 ADC1 input. Publish the calibrated voltage as a diagnostic entity. |
 | I²C expansion | Internal four-pin keyed header carrying 3.3 V, GND, SDA and SCL for future sensors. |
-| Power | Isolated IEEE 802.3af PoE from the RJ45 jack or 5 V USB-C. Route both through a source selector with reverse-current blocking. Size the rail for playback, LEDs and both controllers. |
+| Power | Isolated IEEE 802.3af PoE from the RJ45 jack or 5 V USB-C, selected by a TPS2121 with reverse-current blocking, current limiting and soft start. Size the rail for playback, LEDs and both controllers. |
 
 For a UniFi UNVR Instant installation, a single Ethernet cable can carry LAN and PoE. Its PoE output is rated at 15.4 W per port and 40 W shared. Validate the available 5 V power after conversion with the loudest planned clip and brightest enabled light pattern running together.
 
@@ -70,7 +70,7 @@ Print the front shell and rear plate in opaque PETG and the diffuser in transluc
 
 ## Project status
 
-The [Rev A KiCad project](hardware/chime.kicad_pro) contains an editable [schematic](hardware/chime.kicad_sch) and a [PDF review copy](hardware/chime.pdf). Keep the project, schematic, `sym-lib-table`, and `Chime.kicad_sym` together. See [schematic review notes](hardware/README.md) for the interfaces that still need part selection and bench validation.
+The [Rev B KiCad project](hardware/chime.kicad_pro) contains an editable [schematic](hardware/chime.kicad_sch) and a [PDF review copy](hardware/chime.pdf). Keep the project, schematic, `sym-lib-table`, and `Chime.kicad_sym` together. See [schematic review notes](hardware/README.md) for the interfaces that still need part selection and bench validation.
 
 The PCB layout, dimensioned enclosure and STL files, and ESPHome firmware are pending. Before fabrication, prototype both controllers, verify repeated rings and track selection while BLE is scanning, check Ethernet and Wi-Fi failover, test both power sources and backfeed prevention, and print samples for diffuser uniformity and screw fit.
 
