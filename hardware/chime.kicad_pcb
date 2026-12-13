@@ -3105,8 +3105,8 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "dafedacc-2d6b-4289-acf4-45abb0d1a933")
 			(net 54 "unconnected-(U5-DAC_R-Pad4)")
+			(uuid "dafedacc-2d6b-4289-acf4-45abb0d1a933")
 		)
 		(pad "5" thru_hole circle
 			(at -9.005 1.27 90)
@@ -3114,8 +3114,8 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "defff9c5-70aa-47e7-a2c8-a4898d1116d3")
 			(net 53 "unconnected-(U5-DAC_L-Pad5)")
+			(uuid "defff9c5-70aa-47e7-a2c8-a4898d1116d3")
 		)
 		(pad "6" thru_hole circle
 			(at -9.005 3.81 90)
@@ -3150,8 +3150,8 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "3eed372e-c9cd-4fb1-877a-17c2c9fcbcd0")
 			(net 55 "unconnected-(U5-IO1-Pad9)")
+			(uuid "3eed372e-c9cd-4fb1-877a-17c2c9fcbcd0")
 		)
 		(pad "10" thru_hole circle
 			(at 9.005 6.35 90)
@@ -3168,8 +3168,8 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "c0dda235-ccb5-44db-bf6b-1b537e3e846f")
 			(net 56 "unconnected-(U5-IO2-Pad11)")
+			(uuid "c0dda235-ccb5-44db-bf6b-1b537e3e846f")
 		)
 		(pad "12" thru_hole circle
 			(at 9.005 1.27 90)
@@ -3177,8 +3177,8 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "47048655-4e5d-445c-9568-5c5f3aded047")
 			(net 51 "unconnected-(U5-ADKEY1-Pad12)")
+			(uuid "47048655-4e5d-445c-9568-5c5f3aded047")
 		)
 		(pad "13" thru_hole circle
 			(at 9.005 -1.27 90)
@@ -3186,8 +3186,8 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "e7390f5f-8e92-4a3f-8cbd-2131847157a4")
 			(net 52 "unconnected-(U5-ADKEY2-Pad13)")
+			(uuid "e7390f5f-8e92-4a3f-8cbd-2131847157a4")
 		)
 		(pad "14" thru_hole circle
 			(at 9.005 -3.81 90)
@@ -3195,8 +3195,8 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "13c27728-e9b8-46ad-8644-ea978749f67f")
 			(net 57 "unconnected-(U5-USB+-Pad14)")
+			(uuid "13c27728-e9b8-46ad-8644-ea978749f67f")
 		)
 		(pad "15" thru_hole circle
 			(at 9.005 -6.35 90)
@@ -3204,8 +3204,8 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "5be66206-be44-4436-af0c-6806993b39e2")
 			(net 58 "unconnected-(U5-USB--Pad15)")
+			(uuid "5be66206-be44-4436-af0c-6806993b39e2")
 		)
 		(pad "16" thru_hole circle
 			(at 9.005 -8.89 90)
@@ -3610,8 +3610,8 @@
 			(at -2.4 7.6)
 			(size 0.4 0.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(uuid "1ab8048e-14eb-464f-84c7-6f667b37a2c5")
 			(net 59 "unconnected-(U8-VBAT-Pad15)")
+			(uuid "1ab8048e-14eb-464f-84c7-6f667b37a2c5")
 		)
 		(pad "16" smd rect
 			(at -1.6 7.6)
@@ -6016,8 +6016,8 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(uuid "b9d2ec50-04b2-4aa6-96fc-bfb6bdb5d8eb")
 			(net 60 "unconnected-(U12-FAULT_N-Pad4)")
+			(uuid "b9d2ec50-04b2-4aa6-96fc-bfb6bdb5d8eb")
 		)
 		(pad "5" smd roundrect
 			(at 1.1375 0)
@@ -12788,6 +12788,334 @@
 			)
 		)
 	)
+	(footprint "Connector_JST:JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical"
+		(layer "F.Cu")
+		(uuid "d3078487-2856-462d-97a8-0c10993cd225")
+		(at 112 49)
+		(descr "JST SH series connector, BM04B-SRSS-TB (http://www.jst-mfg.com/product/pdf/eng/eSH.pdf), generated with kicad-footprint-generator")
+		(tags "connector JST SH vertical")
+		(property "Reference" "J11"
+			(at 0 -3.3 0)
+			(layer "F.SilkS")
+			(uuid "70a7257b-aab6-4140-9f9f-80c552eef32b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "STEMMA QT / Qwiic (3.3 V)"
+			(at 0 3.3 0)
+			(layer "F.Fab")
+			(uuid "183ddd0f-1bb9-4c1c-8da8-2df5f0484585")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "559c31c8-ceb5-44fd-a107-2363b69d8f1a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "56e0092f-c5f6-4014-a153-5ce26f23a3f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/7c125539-ea25-4b46-8fc9-000000000001/3bdbc8aa-b8d1-42ab-9d08-0f8bd975da7f")
+		(attr smd)
+		(fp_line
+			(start -3.11 -0.04)
+			(end -3.11 1.11)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "b8605eff-2e9b-41da-8998-9567c90df1d2")
+		)
+		(fp_line
+			(start -3.11 1.11)
+			(end -2.06 1.11)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "dd2d7783-7ed5-4c13-ac53-9844103bce5d")
+		)
+		(fp_line
+			(start -2.06 1.11)
+			(end -2.06 2.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "7e313cbd-5964-4acf-b0ae-21be69c18459")
+		)
+		(fp_line
+			(start -1.94 -2.01)
+			(end 1.94 -2.01)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "87464781-d772-4feb-b29a-5f9a42069a0e")
+		)
+		(fp_line
+			(start 3.11 -0.04)
+			(end 3.11 1.11)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "36188c47-ec17-4e9c-b7b3-5b65470edc7b")
+		)
+		(fp_line
+			(start 3.11 1.11)
+			(end 2.06 1.11)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a2aec673-acdd-4f0e-b40d-34c3d843d8c7")
+		)
+		(fp_line
+			(start -3.9 -2.6)
+			(end -3.9 2.6)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "2cedf034-ee80-4eb7-b2f7-670b0c330514")
+		)
+		(fp_line
+			(start -3.9 2.6)
+			(end 3.9 2.6)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "a2a0b7b8-b5d6-4476-8130-85959636662e")
+		)
+		(fp_line
+			(start 3.9 -2.6)
+			(end -3.9 -2.6)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "3cb52db7-7c92-4954-b492-2efb05cc3369")
+		)
+		(fp_line
+			(start 3.9 2.6)
+			(end 3.9 -2.6)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "d2be012d-4048-438d-befe-9ea64954a36f")
+		)
+		(fp_line
+			(start -3 -1.9)
+			(end 3 -1.9)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ad39054d-6114-4078-92f9-9deda252c2ed")
+		)
+		(fp_line
+			(start -3 1)
+			(end -3 -1.9)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "d99e206f-80f1-4124-8e2d-a1453f172177")
+		)
+		(fp_line
+			(start -3 1)
+			(end 3 1)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "d2f5fe1c-05af-4df4-b3b8-c49ff6c9bfe5")
+		)
+		(fp_line
+			(start -2 1)
+			(end -1.5 0.292893)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "bd46550a-b85f-4dac-9ee4-3898aa19ee03")
+		)
+		(fp_line
+			(start -1.5 0.292893)
+			(end -1 1)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "0d979009-cf35-4f88-b6fb-20d2a2cda59b")
+		)
+		(fp_line
+			(start 3 1)
+			(end 3 -1.9)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "d937710c-5362-4cec-845c-2e1224f51444")
+		)
+		(fp_rect
+			(start -1.65 -1.55)
+			(end -1.35 -0.95)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "321d9d59-c6dc-4ee5-9d26-d51f5b9f83b6")
+		)
+		(fp_rect
+			(start -0.65 -1.55)
+			(end -0.35 -0.95)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "799791db-ff5c-4f5c-9eff-bd91e0a2a717")
+		)
+		(fp_rect
+			(start 0.35 -1.55)
+			(end 0.65 -0.95)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "3de68b40-f77c-4848-934f-a2659b9cae06")
+		)
+		(fp_rect
+			(start 1.35 -1.55)
+			(end 1.65 -0.95)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "be853ad9-41b8-4044-8471-20ccb357d51b")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -0.25 0)
+			(layer "F.Fab")
+			(uuid "8c3a9087-bf52-4f6c-9cdd-f068561686d3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1.5 1.325)
+			(size 0.6 1.55)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net 15 "/GND")
+			(uuid "75a9eb75-d1a0-4695-be40-587013ada6af")
+		)
+		(pad "2" smd roundrect
+			(at -0.5 1.325)
+			(size 0.6 1.55)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net 1 "/+3V3")
+			(uuid "33d88321-2d7e-4cc2-acc6-2fe979ea28ba")
+		)
+		(pad "3" smd roundrect
+			(at 0.5 1.325)
+			(size 0.6 1.55)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net 21 "/I2C_SDA")
+			(uuid "d79ef708-52ca-4685-9b11-9a52e9a02b6d")
+		)
+		(pad "4" smd roundrect
+			(at 1.5 1.325)
+			(size 0.6 1.55)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net 20 "/I2C_SCL")
+			(uuid "3d195bbe-468f-4053-a247-cbae456d43a9")
+		)
+		(pad "MP" smd roundrect
+			(at -2.8 -1.2)
+			(size 1.2 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.208333)
+			(uuid "8c1fdea7-90b6-4bfc-8e21-b184d155e347")
+		)
+		(pad "MP" smd roundrect
+			(at 2.8 -1.2)
+			(size 1.2 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.208333)
+			(uuid "38e83812-783f-48b2-b44d-c3ab68a8b7e5")
+		)
+		(embedded_fonts no)
+		(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
 		(layer "F.Cu")
 		(uuid "d40cbfcf-cfd3-47e5-ab49-dff10ad290b3")
@@ -12982,8 +13310,8 @@
 			(size 0.3 1.15)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(uuid "f21764ed-137c-40ff-acac-2b895d93a2c6")
 			(net 49 "unconnected-(J1-SBU1-PadA8)")
+			(uuid "f21764ed-137c-40ff-acac-2b895d93a2c6")
 		)
 		(pad "A9" smd roundrect
 			(at 2.4 -3.68)
@@ -13046,8 +13374,8 @@
 			(size 0.3 1.15)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(uuid "8b38cbfd-2513-4263-9cf3-85eec6b42b18")
 			(net 50 "unconnected-(J1-SBU2-PadB8)")
+			(uuid "8b38cbfd-2513-4263-9cf3-85eec6b42b18")
 		)
 		(pad "B9" smd roundrect
 			(at -2.4 -3.68)

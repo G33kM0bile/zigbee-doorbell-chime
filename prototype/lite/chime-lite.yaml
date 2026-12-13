@@ -1,0 +1,149 @@
+# SPDX-License-Identifier: MIT
+substitutions:
+  chime_dfplayer_tx: GPIO10
+  chime_dfplayer_rx: GPIO11
+  chime_rgbw_pin: GPIO22
+  chime_busy_pin: GPIO12
+  chime_mute_pin: GPIO2
+  chime_startup_delay: 3s
+
+packages:
+  chime_core: !include ../common/chime-core.yaml
+
+esphome:
+  name: chime-lite
+  friendly_name: Chime Lite
+  min_version: 2026.11.3
+
+esp32:
+  board: esp32-h2-devkitm-1
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+
+zigbee:
+  id: chime_mesh
+  model: Voice Chime Lite
+  router: true
+  power_source: MAINS_SINGLE_PHASE
+
+i2c:
+  id: expansion_i2c
+  sda: GPIO0
+  scl: GPIO1
+  frequency: 100kHz
+  scan: true
+
+switch:
+  - id: !extend audio_mute
+    zigbee_id: chime_mesh
+    endpoint: 12
+    cluster: on_off
+
+  - platform: template
+    id: play_track_1
+    name: Play track 1
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    zigbee_id: chime_mesh
+    endpoint: 10
+    cluster: on_off
+    turn_on_action:
+      - script.execute:
+          id: ring_alert
+          track: 1
+      - delay: 200ms
+      - switch.turn_off: play_track_1
+
+  - platform: template
+    id: play_track_2
+    name: Play track 2
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    zigbee_id: chime_mesh
+    endpoint: 11
+    cluster: on_off
+    turn_on_action:
+      - script.execute:
+          id: ring_alert
+          track: 2
+      - delay: 200ms
+      - switch.turn_off: play_track_2
+
+number:
+  - id: !extend chime_volume
+    zigbee_id: chime_mesh
+    endpoint: 13
+
+  - &flash_channel
+    platform: template
+    id: flash_red
+    name: Flash red
+    optimistic: true
+    restore_value: true
+    initial_value: 0
+    min_value: 0
+    max_value: 100
+    step: 1
+    unit_of_measurement: "%"
+    zigbee_id: chime_mesh
+    endpoint: 14
+    on_value:
+      - script.execute: update_flash_color
+
+  - <<: *flash_channel
+    id: flash_green
+    name: Flash green
+    endpoint: 15
+
+  - <<: *flash_channel
+    id: flash_blue
+    name: Flash blue
+    endpoint: 16
+
+  - <<: *flash_channel
+    id: flash_white
+    name: Flash white
+    initial_value: 100
+    endpoint: 17
+
+binary_sensor:
+  - id: !extend dfplayer_busy
+    internal: true
+
+  - platform: gpio
+    id: pair_reset_button
+    internal: true
+    pin:
+      number: GPIO3
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    filters:
+      - delayed_on_off: 30ms
+    on_click:
+      min_length: 5s
+      max_length: 20s
+      then:
+        - zigbee.factory_reset
+
+script:
+  - id: update_flash_color
+    then:
+      - lambda: |-
+          const float red = id(flash_red).state;
+          const float green = id(flash_green).state;
+          const float blue = id(flash_blue).state;
+          const float white = id(flash_white).state;
+          if (!std::isfinite(red) || !std::isfinite(green) ||
+              !std::isfinite(blue) || !std::isfinite(white)) return;
+
+          // Share the PWM budget of one full-intensity channel across the mix.
+          const float total = red + green + blue + white;
+          const float scale = 255.0f / std::max(100.0f, total);
+          id(chime_flash_color) = Color(red * scale, green * scale,
+                                       blue * scale, white * scale);

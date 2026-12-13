@@ -11,8 +11,8 @@
 ## Lite single-H2 prototype
 
 - Use one ESP32-H2-DevKitM-1 powered from the USB-C prototype's fused 5 V rail. Reuse the DFPlayer, FAT32 microSD, speaker, level shifter, RGBW ring and physical mute button. The H2 handles both playback and Zigbee routing.
-- Proposed GPIOs are TX 10 and RX 11 for the DFPlayer, GPIO12 for active-low BUSY, GPIO22 for RGBW data through the level shifter, GPIO2 for mute and GPIO3 for a recessed Zigbee pair/reset button. [ESP32-H2-DevKitM-1 pinout](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32h2/esp32-h2-devkitm-1/user_guide.html)
-- The first acceptance test is pairing as a router, selecting two distinct MP3 tracks from Home Assistant, and confirming that the RGBW alert and local mute behave as on the Wi-Fi bench. An ESPHome configuration sketch with router mode and one track switch passed schema validation. Pairing, mesh forwarding and chime operation still need hardware tests.
+- Use GPIO10 and GPIO11 for DFPlayer UART, GPIO12 for BUSY, GPIO22 for RGBW data, GPIO2 for mute, GPIO3 for Zigbee Pair/Reset, and GPIO0 and GPIO1 for the 3.3 V STEMMA QT/Qwiic bus. [ESP32-H2-DevKitM-1 pinout](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32h2/esp32-h2-devkitm-1/user_guide.html)
+- The [Lite build guide](../lite/README.md) includes wiring, ESPHome configuration, KiCad and the printable enclosure. First verify router pairing and forwarding in ZHA, then play both tracks and test volume, RGBW channel settings and mute from Home Assistant. Measure peak 5 V current and confirm the actual parts fit the enclosure.
 
 ## Pr0 Rev B architecture
 

@@ -16,7 +16,11 @@ Rev B now includes land patterns for the TPS2121 RUX package, the Bourns SF-2410
 
 The S3's 12 thermal drills are 0.30 mm in the project footprint. A J1-only rule allows 0.15 mm copper-to-hole clearance within the GCT USB-C footprint and retains the factory locator positions. Use a fabrication service that supports that clearance. The S3 and H2 antenna keepouts are board-level areas spanning all four copper layers, which also avoids the footprint-library comparison warning in KiCad 9.0.2.
 
-The routing draft has 583 track segments and 72 vias. The [KiCad DRC report](pcb-drc.json) shows zero layout violations. Four open connections remain on the USB 2.0 data pair, including the duplicate contacts for the reversible plug. The schematic-to-PCB check reports 52 missing pad mappings, all on the seven padless footprints below. The board is a review draft.
+The [KiCad DRC report](pcb-drc.json) shows zero layout violations. Eight connections remain open. Four are on the USB 2.0 data pair, including the duplicate contacts for the reversible plug, and four are on the newly placed J11 expansion connector. The schematic-to-PCB check reports 52 missing pad mappings on the seven padless footprints below. The board is a review draft.
+
+### STEMMA QT and Qwiic
+
+J11 is a top-entry, 4-pin JST-SH connector on the ESP32-S3's existing 3.3 V I²C bus. Pins 1–4 are GND, 3.3 V, SDA and SCL. J8 remains a JST-PH connector with its original order of 3.3 V, GND, SDA and SCL. Follow the pin labels when making an adapter. Both connectors share addresses and pull-ups with the onboard SHT40 and VEML7700. J11 is placed and still needs four PCB routes. [SparkFun Qwiic pinout](https://www.sparkfun.com/qwiic)
 
 The routed draft still reserves J2, U2, U3, U4, and U9–U11 as padless envelopes. The routing report cannot count connections to those unplaced pads. The schematic marks their intended connectivity. The RJ45 magnetics and PD front end still need a matched choice of parts, a pin-level schematic and an isolation layout before final routing. Confirm USB data-pair geometry, ground return, rail widths, and current delivery before fabrication.
 

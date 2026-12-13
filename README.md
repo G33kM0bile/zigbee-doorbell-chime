@@ -23,14 +23,15 @@ Both editions use the same numbered MP3 files on microSD and let Home Assistant 
 | Controllers | One ESP32-H2 handles Zigbee, playback, RGBW and mute | ESP32-H2 for Zigbee and ESP32-S3 for playback, networking and sensors |
 | Power | 5 V USB-C | 5 V USB-C or isolated PoE |
 | Connectivity | Zigbee via the home's coordinator | Zigbee, Wi-Fi, wired Ethernet and a BLE proxy |
-| Extras | The core chime functions above | Piezo tones, temperature and humidity, ambient light, 5 V rail monitoring, I²C expansion, and an optional LD2410C presence radar |
-| Build status | [Single-H2 prototype plan](prototype/usb-c/HANDOVER.md#lite-single-h2-prototype) | [Rev B KiCad routing draft](hardware/README.md) |
+| I²C expansion | Internal 3.3 V STEMMA QT/Qwiic | Internal 3.3 V STEMMA QT/Qwiic and legacy keyed header |
+| Extras | Two Zigbee track controls, volume and four flash color channels | Piezo tones, temperature and humidity, ambient light, 5 V rail monitoring, and optional LD2410C presence radar |
+| Build status | [Lite bench prototype and printable enclosure](prototype/lite/README.md) | [Rev B KiCad routing draft](hardware/README.md) |
 
 ## USB-C bench prototype
 
 The [USB-C prototype guide](prototype/usb-c/README.md) includes a parts list, wiring, ESPHome firmware, and Home Assistant examples for a smart doorbell and a fridge or freezer door left open.
 
-The current ESP32-S3 bench prototype uses Wi-Fi to test playback, track selection, and mute. The next milestone is to reuse the chime hardware with an ESP32-H2 and play two tracks through a Zigbee coordinator.
+The ESP32-S3 bench prototype uses Wi-Fi to test playback, track selection, and mute. The [Lite guide](prototype/lite/README.md) covers the single-H2 wiring and tests for playing two different clips through a Zigbee coordinator.
 
 An [optional LD2410C radar daughterboard](prototype/usb-c/LD2410C.md) lets you test room presence detection and check for false readings during speaker playback.
 
@@ -56,7 +57,7 @@ An [optional LD2410C radar daughterboard](prototype/usb-c/LD2410C.md) lets you t
 | Room sensing | Sensirion SHT40 on the ESP32-S3's 3.3 V I²C bus. Report room temperature and relative humidity to Home Assistant over Ethernet or Wi-Fi. |
 | Ambient light | VEML7700 on the shared 3.3 V I²C bus. Use the room light level to set RGBW alert brightness locally. |
 | 5 V rail monitor | Filtered resistor divider from the shared 5 V rail after the USB-C/PoE power selector to an ESP32-S3 ADC1 input. Publish the calibrated voltage as a diagnostic entity. |
-| I²C expansion | Internal four-pin keyed header carrying 3.3 V, GND, SDA and SCL for future sensors. |
+| I²C expansion | Internal 3.3 V STEMMA QT/Qwiic connector on the sensor bus, alongside the existing keyed JST-PH header. |
 | Power | Isolated IEEE 802.3af PoE from the RJ45 jack or 5 V USB-C, selected by a TPS2121 with reverse-current blocking, current limiting and soft start. Size the rail for playback, LEDs and both controllers. |
 
 With a compatible PoE switch or injector, one Ethernet cable carries data and power. Validate the available 5 V power after conversion while playing the loudest clip and running the brightest light pattern together.
@@ -116,7 +117,7 @@ Print the front shell and rear plate in opaque PETG and the diffuser in transluc
 
 The [Rev B KiCad project](hardware/chime.kicad_pro) contains an editable [schematic](hardware/chime.kicad_sch) and a [PDF review copy](hardware/chime.pdf). Keep the project, schematic, `sym-lib-table`, and `Chime.kicad_sym` together. See [schematic review notes](hardware/README.md) for the interfaces that still need part selection and bench validation.
 
-The [Rev B PCB routing draft](hardware/chime.kicad_pcb) has a [top-side plot](hardware/pcb-placement.svg) showing the port locations and speaker opening. See the [hardware review](hardware/README.md) for routing status and the circuits awaiting final parts. The USB-C prototype firmware compiles and awaits bench testing. Firmware for the integrated board, dimensioned enclosure CAD, and STL files remain pending.
+The [Rev B PCB routing draft](hardware/chime.kicad_pcb) has a [top-side plot](hardware/pcb-placement.svg) showing the port locations and speaker opening. See the [hardware review](hardware/README.md) for routing status and the circuits awaiting final parts. Lite has a separate [KiCad carrier project](prototype/lite/kicad/chime-lite.kicad_pro), [printable enclosure](prototype/lite/enclosure/README.md), and ESPHome firmware that awaits hardware verification.
 
 ## References
 

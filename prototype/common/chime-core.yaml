@@ -1,0 +1,186 @@
+# SPDX-License-Identifier: MIT
+esphome:
+  on_boot:
+    priority: -100
+    then:
+      - light.turn_on:
+          id: status_ring
+          brightness: 100%
+          effect: Chime
+      - dfplayer.set_volume: 0
+      # Allow the module to initialize, then send mute again before restoring.
+      - delay: ${chime_startup_delay}
+      - dfplayer.set_volume: 0
+      - delay: 100ms
+      - dfplayer.set_volume: !lambda return static_cast<int>(id(chime_volume).state);
+      - globals.set:
+          id: dfplayer_ready
+          value: 'true'
+
+uart:
+  - id: dfplayer_uart
+    tx_pin: ${chime_dfplayer_tx}
+    rx_pin: ${chime_dfplayer_rx}
+    baud_rate: 9600
+
+dfplayer:
+  uart_id: dfplayer_uart
+
+globals:
+  - id: chime_flash_color
+    type: Color
+    initial_value: 'Color(0, 0, 0, 255)'
+  - id: flash_active
+    type: bool
+    initial_value: 'false'
+  - id: flash_started_ms
+    type: uint32_t
+    initial_value: '0'
+  - id: flash_pulses
+    type: int
+    initial_value: '0'
+  - id: dfplayer_ready
+    type: bool
+    initial_value: 'false'
+
+light:
+  - platform: esp32_rmt_led_strip
+    id: status_ring
+    internal: true
+    pin: ${chime_rgbw_pin}
+    num_leds: 12
+    channel_colors: GRBW
+    chipset: SK6812
+    default_transition_length: 0s
+    restore_mode: ALWAYS_OFF
+    effects:
+      - addressable_lambda:
+          name: Chime
+          update_interval: 20ms
+          lambda: |-
+            for (int i = 0; i < it.size(); ++i) {
+              if (id(audio_mute).state && i < 3) {
+                it[i] = Color(24, 0, 0);
+              } else if (id(flash_active)) {
+                it[i] = id(chime_flash_color);
+              } else {
+                it[i] = Color::BLACK;
+              }
+            }
+
+number:
+  - platform: template
+    id: chime_volume
+    name: Volume
+    optimistic: true
+    restore_value: true
+    initial_value: 16
+    min_value: 0
+    max_value: 30
+    step: 1
+    set_action:
+      - if:
+          condition:
+            lambda: return id(dfplayer_ready);
+          then:
+            - dfplayer.set_volume: !lambda return static_cast<int>(x);
+
+switch:
+  - platform: template
+    id: audio_mute
+    name: Audio mute
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - script.stop: play_announcement
+      - dfplayer.stop
+
+binary_sensor:
+  - platform: gpio
+    id: dfplayer_busy
+    name: DFPlayer busy
+    entity_category: diagnostic
+    pin:
+      number: ${chime_busy_pin}
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    filters:
+      - delayed_on_off: 30ms
+
+  - platform: gpio
+    id: physical_mute_button
+    internal: true
+    pin:
+      number: ${chime_mute_pin}
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    filters:
+      - delayed_on_off: 30ms
+    on_press:
+      - switch.toggle: audio_mute
+
+script:
+  - id: ring_alert
+    parameters:
+      track: int
+    then:
+      - script.execute: flash_ring
+      - script.execute:
+          id: play_announcement
+          track: !lambda return track;
+
+  - id: flash_ring
+    mode: restart
+    then:
+      - globals.set:
+          id: flash_started_ms
+          value: !lambda return millis();
+      - globals.set:
+          id: flash_pulses
+          value: '0'
+      - while:
+          condition:
+            lambda: |-
+              // A full pulse takes 700 ms. Stop starting pulses before the 15 s limit.
+              const uint32_t elapsed = millis() - id(flash_started_ms);
+              if (elapsed >= 15000 - 700) return false;
+              if (id(flash_pulses) < 3) return true;
+              return id(dfplayer_busy).state && !id(audio_mute).state &&
+                     id(chime_volume).state > 0;
+          then:
+            - globals.set:
+                id: flash_active
+                value: 'true'
+            - delay: 350ms
+            - globals.set:
+                id: flash_active
+                value: 'false'
+            - delay: 350ms
+            - lambda: ++id(flash_pulses);
+
+  - id: play_announcement
+    mode: single
+    parameters:
+      track: int
+    then:
+      - if:
+          condition:
+            and:
+              - switch.is_off: audio_mute
+              - binary_sensor.is_off: dfplayer_busy
+              - lambda: return id(dfplayer_ready) && id(chime_volume).state > 0;
+          then:
+            - dfplayer.set_volume: !lambda return static_cast<int>(id(chime_volume).state);
+            - delay: 100ms
+            - dfplayer.play_mp3:
+                file: !lambda return track;
+            # Keep this script busy while the module opens the file. Once playback
+            # begins, the GPIO state prevents a later alert from cutting it off.
+            - wait_until:
+                condition:
+                  binary_sensor.is_on: dfplayer_busy
+                timeout: 2s
