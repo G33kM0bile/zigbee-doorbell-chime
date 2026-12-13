@@ -1,6 +1,6 @@
 # Zigbee doorbell chime
 
-A screenless indoor chime for households where an audible doorbell can be missed. One press on the existing UniFi G4 doorbell triggers a diffused RGBW light and a selected audio clip stored locally. Home Assistant handles the trigger and track choice. Day-to-day use requires no app or controls.
+A screenless indoor chime for households where an audible doorbell can be missed. Its built-in speaker plays prerecorded voice alerts, such as “Someone is ringing the doorbell,” alongside a diffused RGBW light. Home Assistant selects the announcement and its language. The recordings live on a removable microSD card. Day-to-day use requires no app or controls.
 
 ![Wall-mounted chime with printed front shell, diffuser ring and backplate](design/printable-enclosure.png)
 
@@ -19,23 +19,28 @@ A screenless indoor chime for households where an audible doorbell can be missed
 | Zigbee | ESP32-H2 running ESPHome as a dedicated Zigbee end device, paired with the Home Assistant coordinator. Each supported track can have a momentary on/off endpoint. |
 | Interprocessor link | 3.3 V UART with shared ground. The H2 sends a framed track command, and the S3 uses the same playback routine for Zigbee and IP triggers. |
 | Bluetooth | ESPHome Bluetooth LE proxy via the S3 and Home Assistant's native API. Proxy traffic can use Ethernet while the H2 handles Zigbee on its own radio. |
-| Audio | DFRobot DFPlayer Mini on a separate UART, with removable FAT32 microSD up to 32 GB and an 8 Ω speaker on the module's speaker outputs. |
+| Audio | DFRobot DFPlayer Mini on a separate UART, with removable FAT32 microSD up to 32 GB and an internal 8 Ω speaker for prerecorded announcements. |
 | Visual alert | 5 V SK6812 RGBW ring with a 74AHCT125 data level shifter and a translucent diffuser. |
 | Power | Isolated IEEE 802.3af PoE from the RJ45 jack or 5 V USB-C. Route both through a source selector with reverse-current blocking. Size the rail for playback, LEDs and both controllers. |
 
 For a UniFi UNVR Instant installation, a single Ethernet cable can carry LAN and PoE. Its PoE output is rated at 15.4 W per port and 40 W shared. Validate the available 5 V power after conversion with the loudest planned clip and brightest enabled light pattern running together.
 
-## Home Assistant and audio
+## Home Assistant and multilingual voice alerts
 
-Use the UniFi Protect doorbell's actual ring event as the trigger. The Home Assistant Protect integration needs a local Protect account for ring events. Configure a single delivery path per chime so one event plays one clip.
+Trigger the doorbell announcement from the UniFi Protect ring event. Home Assistant needs a local Protect account to receive that event. A separate automation can relay an existing fire-alarm event as a supplementary voice and light alert. Configure one delivery path per chime so each event triggers one announcement.
 
-| Track | Example use |
-| --- | --- |
-| `/mp3/0001.mp3` | Front door |
-| `/mp3/0002.mp3` | Back door |
-| `/mp3/0003.mp3` | Package notification |
+Example track assignments for English and Norwegian recordings:
 
-Choose the track in the automation. For Zigbee, turn on its assigned endpoint. For Ethernet or Wi-Fi, call the corresponding ESPHome playback action or entity. Reset momentary endpoints so they can be triggered again. Changing the numbered file changes the sound without editing the automation. Use a consistent, visible light pattern for the doorbell and verify it from the occupants' usual seating positions with the TV on. MP3 is the baseline for numbered playback. Test actual WAV files separately if native WAV support is needed.
+| Alert | English recording | Norwegian recording |
+| --- | --- | --- |
+| Front door | `/mp3/0001.mp3` — “Someone is ringing the doorbell.” | `/mp3/0101.mp3` — «Noen ringer på døren.» |
+| Back door | `/mp3/0002.mp3` — “Someone is at the back door.” | `/mp3/0102.mp3` — «Noen står ved bakdøren.» |
+| Package | `/mp3/0003.mp3` — “A package has arrived.” | `/mp3/0103.mp3` — «Det har kommet en pakke.» |
+| Fire alarm | `/mp3/0004.mp3` — “Fire alarm!” | `/mp3/0104.mp3` — «Brannalarm!» |
+
+Multiple languages can share one card. Set the language per chime in Home Assistant, then map each event to the matching track number. For Zigbee, turn on the assigned momentary endpoint. For Ethernet or Wi-Fi, pass the track number to the ESPHome playback action. Replacing a numbered recording on the card keeps the existing mapping usable. Adding a language means adding its numbered recordings and mapping them in Home Assistant.
+
+MP3 is the baseline for numbered playback. Test actual WAV files separately if native WAV support is needed. Run the RGBW pattern independently of playback so a missing card or recording still produces a visible alert. Test spoken-word clarity and light visibility from the occupants' usual seats while the TV is on.
 
 ## Wall mounting and enclosure
 
