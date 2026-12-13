@@ -1,0 +1,164 @@
+# SPDX-License-Identifier: MIT
+esphome:
+  name: chime-bench
+  friendly_name: Chime Bench
+  min_version: 2026.11.3
+  on_boot:
+    priority: -100
+    then:
+      - light.turn_on:
+          id: status_ring
+          brightness: 100%
+          effect: Chime
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+logger:
+  hardware_uart: UART0
+
+wifi:
+  ssid: !secret chime_wifi_ssid
+  password: !secret chime_wifi_password
+  reboot_timeout: 0s
+
+api:
+  encryption:
+    key: !secret chime_api_key
+  reboot_timeout: 0s
+  actions:
+    - action: ring
+      variables:
+        track: int
+      then:
+        - if:
+            condition:
+              lambda: return track >= 1 && track <= 2999;
+            then:
+              - script.execute: flash_ring
+              - script.execute:
+                  id: play_announcement
+                  track: !lambda return track;
+
+ota:
+  - platform: esphome
+    encryption:
+
+uart:
+  tx_pin: GPIO17
+  rx_pin: GPIO18
+  baud_rate: 9600
+
+dfplayer:
+
+globals:
+  - id: flash_active
+    type: bool
+    initial_value: 'false'
+
+light:
+  - platform: esp32_rmt_led_strip
+    id: status_ring
+    internal: true
+    pin: GPIO21
+    num_leds: 12
+    channel_colors: GRBW
+    chipset: SK6812
+    default_transition_length: 0s
+    restore_mode: ALWAYS_OFF
+    effects:
+      - addressable_lambda:
+          name: Chime
+          update_interval: 20ms
+          lambda: |-
+            for (int i = 0; i < it.size(); ++i) {
+              if (id(audio_mute).state && i < 3) {
+                it[i] = Color(24, 0, 0);
+              } else if (id(flash_active)) {
+                it[i] = Color(0, 0, 0, 80);
+              } else {
+                it[i] = Color::BLACK;
+              }
+            }
+
+number:
+  - platform: template
+    id: chime_volume
+    name: Volume
+    optimistic: true
+    restore_value: true
+    initial_value: 16
+    min_value: 0
+    max_value: 30
+    step: 1
+    set_action:
+      - dfplayer.set_volume: !lambda return static_cast<int>(x);
+
+switch:
+  - platform: template
+    id: audio_mute
+    name: Audio mute
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - script.stop: play_announcement
+      - dfplayer.stop
+
+binary_sensor:
+  - platform: gpio
+    id: physical_mute_button
+    internal: true
+    pin:
+      number: GPIO16
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    filters:
+      - delayed_on_off: 25ms
+    on_press:
+      - switch.toggle: audio_mute
+
+button:
+  - platform: template
+    name: Test ring
+    on_press:
+      - script.execute: flash_ring
+      - script.execute:
+          id: play_announcement
+          track: 1
+
+script:
+  - id: flash_ring
+    mode: restart
+    then:
+      - repeat:
+          count: 3
+          then:
+            - globals.set:
+                id: flash_active
+                value: 'true'
+            - delay: 350ms
+            - globals.set:
+                id: flash_active
+                value: 'false'
+            - delay: 350ms
+
+  - id: play_announcement
+    mode: restart
+    parameters:
+      track: int
+    then:
+      - if:
+          condition:
+            and:
+              - switch.is_off: audio_mute
+              - lambda: return id(chime_volume).state > 0;
+          then:
+            - dfplayer.set_volume: !lambda return static_cast<int>(id(chime_volume).state);
+            - delay: 100ms
+            - dfplayer.play_mp3:
+                file: !lambda return track;

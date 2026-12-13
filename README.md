@@ -4,6 +4,10 @@ A screenless indoor chime for households where an audible doorbell can be missed
 
 ![Wall-mounted chime with printed front shell, diffuser ring and backplate](design/printable-enclosure.png)
 
+## USB-C bench prototype
+
+The [parts list, wiring guide and test plan](prototype/usb-c/README.md) cover a prototype built from off-the-shelf parts, with ESPHome firmware and a Home Assistant automation for the UniFi G4 Doorbell.
+
 ## Design views
 
 - [Original enclosure concept](design/original-concept.png)
@@ -54,6 +58,7 @@ MP3 is the baseline for numbered playback. Test actual WAV files separately if n
 - A normally open button on the enclosure connects J10 pin 1 to GND on pin 2. Use GPIO16 on the S3 with its internal pull-up, active-low logic, and debounce. One press toggles mute locally, including when Home Assistant is offline.
 - While muted, silence the speaker and piezo, including any sound already playing. Keep visual alerts active. Reserve a few steady red pixels for mute status and use the remaining pixels for alerts. Pressing again clears the red indicator and restores the previous volume.
 - The H2 stays available to route Zigbee traffic during mute. Its ESPHome Zigbee configuration uses `router: true` and `power_source: MAINS_SINGLE_PHASE`. Verify packet forwarding and track selection on the intended coordinator during commissioning.
+- For the integrated chime, reserve a separate recessed **Zigbee Pair/Reset** button connected to a spare non-strapping GPIO on the H2. A five-second hold would invoke `zigbee.factory_reset` on the H2 after the user opens pairing on their coordinator. It should clear Zigbee pairing while preserving the S3's Wi-Fi, audio volume, and mute settings. Use a separate status LED to acknowledge pairing without competing with the red mute indicator. This is a design requirement for the next schematic and enclosure revision.
 
 ## Buzzer and siren-style tones
 
@@ -92,3 +97,7 @@ The [Rev B PCB routing draft](hardware/chime.kicad_pcb) has a [top-side plot](ha
 - [ESPHome VEML7700](https://esphome.io/components/sensor/veml7700/) and [Espressif ADC calibration](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_calibration.html)
 - [UniFi Protect doorbell ring event in Home Assistant](https://www.home-assistant.io/integrations/unifiprotect/#doorbell-ring-event)
 - [UNVR Instant specifications](https://techspecs.ui.com/unifi/physical-security/unvr-instant?subcategory=physical-security-nvr)
+
+## License
+
+Original hardware designs, enclosure concepts and project documentation use the [CERN Open Hardware Licence v2 Permissive](LICENSE). The prototype ESPHome and Home Assistant YAML files marked MIT use the [MIT License](prototype/usb-c/LICENSE-MIT). The adapted KiCad and Espressif footprints retain their CC BY-SA 4.0 licenses and exceptions, with notices in [the footprint library](hardware/ChimePCB.pretty).

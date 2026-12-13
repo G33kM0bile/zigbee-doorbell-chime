@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Replace the event entity with the one for your G4 Doorbell in UniFi Protect.
+alias: G4 Doorbell - USB-C prototype chime
+description: Play the selected microSD announcement and flash the chime.
+triggers:
+  - trigger: event.received
+    target:
+      entity_id: event.replace_with_g4_doorbell
+    options:
+      event_type:
+        - ring
+actions:
+  - action: esphome.chime_bench_ring
+    data:
+      track: 1
+mode: restart
