@@ -12,37 +12,41 @@ An RGBW light makes alerts visible, and a physical mute button keeps the light a
 - Door or window opens
 - Fridge or freezer is left open
 
-![Wall-mounted chime with printed front shell, diffuser ring and backplate](design/printable-enclosure.png)
+![Wall-mounted chime with printed front shell, diffuser ring and backplate](pro/design/printable-enclosure.png)
 
-## Planned editions
+## Project folders
+
+- [Lite](lite/README.md) contains the single-ESP32-H2 firmware, carrier PCB, printable enclosure and renders.
+- [Pro](pro/README.md) contains the Rev B dual-controller design, enclosure concepts and ESP32-S3 USB-C bench prototype.
+- [Shared](shared/) contains the ESPHome alert package used by both editions.
 
 Both editions use the same numbered MP3 files on microSD and let Home Assistant select a recording over Zigbee. Both act as always-on Zigbee routers and include a speaker, an RGBW ring, a physical audio mute button, and a 3D-printable wall enclosure.
 
-| | Lite | Pr0 |
+| | Lite | Pro |
 | --- | --- | --- |
 | Controllers | One ESP32-H2 handles Zigbee, playback, RGBW and mute | ESP32-H2 for Zigbee and ESP32-S3 for playback, networking and sensors |
 | Power | 5 V USB-C | 5 V USB-C or isolated PoE |
 | Connectivity | Zigbee via the home's coordinator | Zigbee, Wi-Fi, wired Ethernet and a BLE proxy |
 | I²C expansion | Internal 3.3 V STEMMA QT/Qwiic | Internal 3.3 V STEMMA QT/Qwiic and legacy keyed header |
 | Extras | Two Zigbee track controls, volume and four flash color channels | Piezo tones, temperature and humidity, ambient light, 5 V rail monitoring, and optional LD2410C presence radar |
-| Build status | [Lite bench prototype and printable enclosure](prototype/lite/README.md) | [Rev B KiCad routing draft](hardware/README.md) |
+| Build status | [Lite bench prototype and printable enclosure](lite/README.md) | [Rev B KiCad routing draft](pro/hardware/README.md) |
 
 ## USB-C bench prototype
 
-The [USB-C prototype guide](prototype/usb-c/README.md) includes a parts list, wiring, ESPHome firmware, and Home Assistant examples for a smart doorbell and a fridge or freezer door left open.
+The [USB-C prototype guide](pro/usb-c/README.md) includes a parts list, wiring, ESPHome firmware, and Home Assistant examples for a smart doorbell and a fridge or freezer door left open.
 
-The ESP32-S3 bench prototype uses Wi-Fi to test playback, track selection, and mute. The [Lite guide](prototype/lite/README.md) covers the single-H2 wiring and tests for playing two different clips through a Zigbee coordinator.
+The ESP32-S3 bench prototype uses Wi-Fi to test playback, track selection, and mute. The [Lite guide](lite/README.md) covers the single-H2 wiring and tests for playing two different clips through a Zigbee coordinator.
 
-An [optional LD2410C radar daughterboard](prototype/usb-c/LD2410C.md) lets you test room presence detection and check for false readings during speaker playback.
+An [optional LD2410C radar daughterboard](pro/usb-c/LD2410C.md) lets you test room presence detection and check for false readings during speaker playback.
 
 ## Design views
 
-- [Original enclosure concept](design/original-concept.png)
-- [Wall-mounted revision with bottom ports and rear keyhole slots](design/wall-mount.png)
-- [Three-part FDM-printable enclosure](design/printable-enclosure.png)
-- [Assembled wall chime and internal-speaker cutaway](design/wall-mounted-product.png)
+- [Original enclosure concept](pro/design/original-concept.png)
+- [Wall-mounted revision with bottom ports and rear keyhole slots](pro/design/wall-mount.png)
+- [Three-part FDM-printable enclosure](pro/design/printable-enclosure.png)
+- [Assembled wall chime and internal-speaker cutaway](pro/design/wall-mounted-product.png)
 
-## Pr0 electronics and connectivity
+## Pro electronics and connectivity
 
 | Function | Proposed implementation |
 | --- | --- |
@@ -115,9 +119,9 @@ Print the front shell and rear plate in opaque PETG and the diffuser in transluc
 
 ## Project status
 
-The [Rev B KiCad project](hardware/chime.kicad_pro) contains an editable [schematic](hardware/chime.kicad_sch) and a [PDF review copy](hardware/chime.pdf). Keep the project, schematic, `sym-lib-table`, and `Chime.kicad_sym` together. See [schematic review notes](hardware/README.md) for the interfaces that still need part selection and bench validation.
+The [Rev B KiCad project](pro/hardware/chime.kicad_pro) contains an editable [schematic](pro/hardware/chime.kicad_sch) and a [PDF review copy](pro/hardware/chime.pdf). Keep the project, schematic, `sym-lib-table`, and `Chime.kicad_sym` together. See [schematic review notes](pro/hardware/README.md) for the interfaces that still need part selection and bench validation.
 
-The [Rev B PCB routing draft](hardware/chime.kicad_pcb) has a [top-side plot](hardware/pcb-placement.svg) showing the port locations and speaker opening. See the [hardware review](hardware/README.md) for routing status and the circuits awaiting final parts. Lite has a separate [KiCad carrier project](prototype/lite/kicad/chime-lite.kicad_pro), [printable enclosure](prototype/lite/enclosure/README.md), and ESPHome firmware that awaits hardware verification.
+The [Rev B PCB routing draft](pro/hardware/chime.kicad_pcb) has a [top-side plot](pro/hardware/pcb-placement.svg) showing the port locations and speaker opening. See the [hardware review](pro/hardware/README.md) for routing status and the circuits awaiting final parts. Lite has a separate [KiCad carrier project](lite/kicad/chime-lite.kicad_pro), [printable enclosure](lite/enclosure/README.md), and ESPHome firmware that awaits hardware verification.
 
 ## References
 
@@ -131,4 +135,4 @@ The [Rev B PCB routing draft](hardware/chime.kicad_pcb) has a [top-side plot](ha
 
 ## License
 
-Original hardware designs, enclosure concepts and project documentation use the [CERN Open Hardware Licence v2 Permissive](LICENSE). The prototype ESPHome and Home Assistant YAML files marked MIT use the [MIT License](prototype/usb-c/LICENSE-MIT). The adapted KiCad and Espressif footprints retain their CC BY-SA 4.0 licenses and exceptions, with notices in [the footprint library](hardware/ChimePCB.pretty).
+Original hardware designs, enclosure concepts and project documentation use the [CERN Open Hardware Licence v2 Permissive](LICENSE). The prototype ESPHome and Home Assistant YAML files marked MIT use the [MIT License](shared/LICENSE-MIT). The adapted KiCad and Espressif footprints retain their CC BY-SA 4.0 licenses and exceptions, with notices in [the footprint library](pro/hardware/ChimePCB.pretty).

@@ -4,9 +4,9 @@ One ESP32-H2 runs the Zigbee router, DFPlayer, RGBW ring and mute button. Home A
 
 ## Parts and wiring
 
-Use an [ESP32-H2-DevKitM-1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32h2/esp32-h2-devkitm-1/user_guide.html) with 4 MB flash. Reuse the [USB-C bench parts](../usb-c/README.md#parts-for-one) for the fused 5 V supply, DFRobot DFR0299, FAT32 microSD card, 8 Ω speaker, 12-pixel GRBW ring, SN74AHCT125, and mute button. Add a second normally open momentary button for Zigbee Pair/Reset.
+Use an [ESP32-H2-DevKitM-1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32h2/esp32-h2-devkitm-1/user_guide.html) with 4 MB flash. Reuse the [USB-C bench parts](../pro/usb-c/README.md#parts-for-one) for the fused 5 V supply, DFRobot DFR0299, FAT32 microSD card, 8 Ω speaker, 12-pixel GRBW ring, SN74AHCT125, and mute button. Add a second normally open momentary button for Zigbee Pair/Reset.
 
-Power off before connecting anything. Use the [USB-C supply setup](../usb-c/README.md#wiring) to set the sink to 5 V and verify the voltage. Use the GPIO numbers in this table for Lite.
+Power off before connecting anything. Use the [USB-C supply setup](../pro/usb-c/README.md#wiring) to set the sink to 5 V and verify the voltage. Use the GPIO numbers in this table for Lite.
 
 | From | To |
 | --- | --- |
@@ -40,7 +40,9 @@ The carrier includes one 4.7 kΩ pull-up per signal. For a breadboard build, che
 ## KiCad and printed case
 
 - [Editable KiCad carrier project](kicad/chime-lite.kicad_pro), [schematic PDF](kicad/chime-lite.pdf), and [PCB plot](kicad/carrier.svg)
+- [Assembled carrier render](kicad/pcbway-lite-pcb.png) with representative component models
 - [Print files and assembly guide](enclosure/README.md)
+- [Enclosure cover render](enclosure/pcbway-lite-cover.png)
 
 KiCad reports zero electrical-rule violations, PCB violations, open connections, and schematic-to-PCB differences. The routed carrier still needs a physical fit check and a worst-case 5 V load test before ordering boards. Start with off-the-shelf parts and separate power pairs for the ring and DFPlayer.
 
@@ -49,7 +51,7 @@ KiCad reports zero electrical-rule violations, PCB violations, open connections,
 ## Flash and pair
 
 1. On a FAT32 microSD card, put two recognizably different MP3 recordings in `mp3/0001.mp3` and `mp3/0002.mp3`. For example, record “Someone is ringing the doorbell” and «Det ringer på døren». Insert the card with power disconnected.
-2. Use ESPHome 2026.11.3 or later. From the repository root, run `esphome config prototype/lite/chime-lite.yaml` and then `esphome run prototype/lite/chime-lite.yaml`. Keep [the shared firmware package](../common/chime-core.yaml) at the relative path used by [chime-lite.yaml](chime-lite.yaml). Use the DevKit's **native USB** port for the ESPHome USB Serial/JTAG logger. For the first flash, connect the bare DevKit to the computer. Unplug the programming cable before connecting external bench power to **5V**.
+2. Use ESPHome 2026.11.3 or later. From the repository root, run `esphome config lite/chime-lite.yaml` and then `esphome run lite/chime-lite.yaml`. Keep [the shared firmware package](../shared/chime-core.yaml) at the relative path used by [chime-lite.yaml](chime-lite.yaml). Use the DevKit's **native USB** port for the ESPHome USB Serial/JTAG logger. For the first flash, connect the bare DevKit to the computer. Unplug the programming cable before connecting external bench power to **5V**.
 3. In Home Assistant, open pairing on your existing Zigbee coordinator. For ZHA, use **Add device** in [Zigbee Home Automation](https://www.home-assistant.io/integrations/zha/#adding-devices). Power up Lite close to the coordinator. To clear an old pairing, hold the separate Pair/Reset button for at least five seconds and release it before 20 seconds. Let the coordinator finish interviewing the device.
 4. Verify **Voice Chime Lite** joins as a router. Use the coordinator's actual entity IDs in your automations. ZHA is the target for this prototype. Other coordinators may need additional device configuration.
 

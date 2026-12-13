@@ -48,7 +48,7 @@ ota:
     encryption:
 
 packages:
-  chime_core: !include ../common/chime-core.yaml
+  chime_core: !include ../../shared/chime-core.yaml
   # Optional daughterboard. Uncomment after wiring the LD2410C.
   # presence_radar: !include packages/ld2410c.yaml
 

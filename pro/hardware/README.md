@@ -1,6 +1,6 @@
-# Pr0 Rev B hardware review
+# Pro Rev B hardware review
 
-This KiCad project is the full-featured [Pr0 edition](../README.md#planned-editions). The Lite edition has a [single-H2 prototype plan](../prototype/usb-c/HANDOVER.md#lite-single-h2-prototype).
+This KiCad project is the [Pro edition](../README.md). The Lite edition has a [single-H2 build guide](../../lite/README.md).
 
 Open `chime.kicad_pro` in KiCad 9 or later. The schematic and local symbol library live alongside it. The PDF uses a large schematic sheet so each circuit group can be zoomed independently.
 

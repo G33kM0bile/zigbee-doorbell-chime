@@ -8,7 +8,7 @@ substitutions:
   chime_startup_delay: 3s
 
 packages:
-  chime_core: !include ../common/chime-core.yaml
+  chime_core: !include ../shared/chime-core.yaml
 
 esphome:
   name: chime-lite
