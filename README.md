@@ -70,7 +70,9 @@ Print the front shell and rear plate in opaque PETG and the diffuser in transluc
 
 ## Project status
 
-Concept drawings and requirements. The KiCad schematic and PCB layout, dimensioned enclosure and STL files, and ESPHome firmware still need to be developed and verified. Before fabrication, prototype both controllers, verify repeated rings and track selection while BLE is scanning, check Ethernet and Wi-Fi failover, test both power sources and backfeed prevention, and print samples for diffuser uniformity and screw fit.
+The [Rev A KiCad project](hardware/chime.kicad_pro) contains an editable [schematic](hardware/chime.kicad_sch) and a [PDF review copy](hardware/chime.pdf). Keep the project, schematic, `sym-lib-table`, and `Chime.kicad_sym` together. See [schematic review notes](hardware/README.md) for the interfaces that still need part selection and bench validation.
+
+The PCB layout, dimensioned enclosure and STL files, and ESPHome firmware are pending. Before fabrication, prototype both controllers, verify repeated rings and track selection while BLE is scanning, check Ethernet and Wi-Fi failover, test both power sources and backfeed prevention, and print samples for diffuser uniformity and screw fit.
 
 ## References
 

@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Chime")(type "KiCad")(uri "${KIPRJMOD}/Chime.kicad_sym")(options "")(descr "Doorbell chime draft interfaces"))
+)
