@@ -1,6 +1,8 @@
-# Home automation chime
+# Zigbee chime with custom voice alerts
 
-A chime for Home Assistant that plays prerecorded announcements from microSD and flashes an RGBW light. A physical button mutes the speaker while keeping light alerts active.
+A home automation chime designed to play your own voice recordings over a built-in speaker when it receives a Zigbee command. Put numbered MP3 files on the microSD card and let Home Assistant choose the clip for each alert and language. For example, the same doorbell can announce “Someone is ringing the doorbell” in one room and «Det ringer på døren» in another.
+
+An RGBW light makes alerts visible, and a physical mute button keeps the light active when the speaker is muted.
 
 ## Example use cases
 
@@ -15,6 +17,8 @@ A chime for Home Assistant that plays prerecorded announcements from microSD and
 ## USB-C bench prototype
 
 The [USB-C prototype guide](prototype/usb-c/README.md) includes a parts list, wiring, ESPHome firmware, and Home Assistant examples for a smart doorbell and a fridge or freezer door left open.
+
+The bench prototype uses Wi-Fi to test custom voice playback, track selection, and mute. Zigbee control is planned for the integrated board.
 
 ## Design views
 
